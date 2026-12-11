@@ -17,7 +17,7 @@ You need Python ≥ 3.10 and git.
 ./install.sh --dev
 ```
 
-You should see `sAGI 1.0.1 installed`, followed by the local model chosen for your machine and whether bankML is
+You should see `sAGI 1.0.2 installed`, followed by the local model chosen for your machine and whether bankML is
 built. Full details are in [install.md](install.md).
 
 ## 3. Give sAGI a model on your own machine

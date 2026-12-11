@@ -1,0 +1,50 @@
+{
+  "schema": "sagi.rage_knowledge/1",
+  "$comment": "DERIVED OUTPUT of `python -m rage ingest`: regenerable, never hand-edited.",
+  "topic": "health",
+  "about": "openly licensed health passages for drAIML: medical QA, findings and first aid",
+  "for_personas": [
+    "draiml"
+  ],
+  "sources": [
+    {
+      "id": "draiml-evidence",
+      "repo": "PYTHAI/drAIML-evidence",
+      "revision": "c7c572f956cb1517615b09935377e19b26adf658",
+      "path": "passages.json.gz",
+      "bytes": 10416957,
+      "sha256": "fdd393d9fbe2315d3e3fa87bf3b4bc85e3970faf8a481f2cd1a09b1c7f3f6957",
+      "cid": "bafkreih52oj5t67cgfot4p5ippz3jpef4olq7l4kjapszunatmoh6p3jk4",
+      "licence": "per passage: the licence of its source dataset (12 sources, each MIT, Apache-2.0, CC-BY or CC0; listed inside the file)",
+      "passages": 43080
+    },
+    {
+      "id": "firstaidqa",
+      "repo": "i-am-mushfiq/FirstAidQA",
+      "revision": "db31f5928713a66eeeb41384a65a50b961f9bcbd",
+      "path": "firstaidqa_v1.json",
+      "bytes": 2256943,
+      "sha256": "4fe7d060ce21f2b3af5d7d0e2c0b0eee48d0e1b92854c9bec913b5f1f9499c29",
+      "cid": "bafkreicp47igbtrb6kz26xl5bywawdxojdiodojikte35sitwxy7ssm4fe",
+      "licence": "CC-BY-4.0",
+      "attribution": "FirstAidQA, i-am-mushfiq (Hugging Face), CC BY 4.0",
+      "passages": 5550
+    }
+  ],
+  "passages": 48630,
+  "terms": 75495,
+  "passages_sha256": "bf7fa767e28ef8f786c290621f281c931d44064c0fc3c7b6c7e0d981e6e553de",
+  "passages_rule": "sha256 over, per passage in ingestion order, json.dumps([title, text, ref], ensure_ascii=False) + '\\n'",
+  "search": {
+    "standard": "ragesearch/1",
+    "version": "1.0.0",
+    "sha256": "de4f95f7de4ce4c9d16dc1cf289f0e9f47dc4471837188266fde4c9ef1ed08c8",
+    "leg": "bm25",
+    "k1": 1.2,
+    "b": 0.75,
+    "fusion": {
+      "method": "rrf",
+      "k": 60
+    }
+  }
+}

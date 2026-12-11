@@ -14,17 +14,17 @@
   "bundle": {
     "id": "sagi.draiml",
     "officer": "drAIML",
-    "generation": 3,
-    "parent": "bafkreie5crjrgzgbcshriclzoupwcwimfy3ffkmvl7miwo7uaazq6mgbay",
-    "parent_reason": "a .patient's conversation held across sessions (DRAIML_PATIENT, kernel/conversation_memory.py: local, no remote, owner-only); hardened after the v1.0.1 Savante review: refused off loopback or on a refused label (said in the answer), an emergency turn not carried into later sessions"
+    "generation": 4,
+    "parent": "bafkreidu22od3mgggmqkibefeknhuyhqebyyhnan6iedz54qoflxjoihuu",
+    "parent_reason": "RAGE: drAIML retrieves evidence from the pinned health corpus through every RAGE leg (words, meaning, Elasticsearch when configured; joined by rank, the words widened), by words alone on an emergency so the crisis banner never waits, within a time budget otherwise; its persona names where the query goes (SAGI_EMBED_URL, SAGI_ES_URL); binds its knowledge record (rage/knowledge/health.json) as x-sagi.knowledge; engine and persona text updated"
   },
   "facets": [
     {
       "facet": "persona",
       "path": "drAIML.persona",
-      "bytes": 5241,
-      "sha256": "aafd59a4c29921b258f8a852161958485a55401c42178ad0f671cf10374fba2b",
-      "cid": "bafkreifk7vm2jquzegzfr6fikilbswciljkuahccc6fnb5trz4idot52fm",
+      "bytes": 6578,
+      "sha256": "86216344c996f6579b34a4b69aa4daf8db867bbc613d7e25a2a847af90ae400b",
+      "cid": "bafkreiegefrujsmw6zlzwnfew2nkjwxy3odhxpdbhv7clivii6xzblsabm",
       "state": "present",
       "custom": false,
       "added_in": 1,
@@ -33,13 +33,24 @@
     {
       "facet": "x-sagi.engine",
       "path": "engine.py",
-      "bytes": 23468,
-      "sha256": "1fc65711b5614cdb07333ca8b40da45935fe55345a98609cc7c266f2921435e7",
-      "cid": "bafkreia7yzlrdnlbjtnqomz4vc2a3jczgx7fknc2tbqjzr6cm3zjefbv44",
+      "bytes": 27380,
+      "sha256": "89e8eeb1fa768a1ed489fd667e5a7397281d71248399b15dc58487cf25798b23",
+      "cid": "bafkreiej5dxld6twripnjcp5mz7fu44xfaoxcjedtgyv3rmeq7hsk6mlem",
       "state": "present",
       "custom": true,
       "added_in": 2,
-      "at_locator": false
+      "at_locator": true
+    },
+    {
+      "facet": "x-sagi.knowledge",
+      "path": "../../rage/knowledge/health.json",
+      "bytes": 1841,
+      "sha256": "a5fb66856dd4d05fdb8e0de3474da93e9bac515e44f3a4e1c2c61ce88a329494",
+      "cid": "bafkreiff7ntik3ou2bp5xdqn4ndu3kj6towfcxse6osodqwgdtuiumuusq",
+      "state": "present",
+      "custom": true,
+      "added_in": 4,
+      "at_locator": true
     }
   ],
   "absent": [
@@ -109,15 +120,21 @@
       "facet": "x-sagi.engine",
       "path": "engine.py",
       "description": "the persona's engine requirements, run by sAGI (personas/<name>/engine.py: before/after/SELF_EDIT)"
+    },
+    {
+      "facet": "x-sagi.knowledge",
+      "path": "../../rage/knowledge/health.json",
+      "description": "what the persona knows: a RAGE knowledge record (sagi.rage_knowledge/1) naming the pinned corpus it retrieves from: sources, sha256 and CIDs, licences, passage count and digest, and the search standard (ragesearch/1)"
     }
   ],
   "bundle_root": {
-    "value": "0x57369294f386d3c3ab4fecd33083839a521efd2155a559107f326394d8b377d7",
+    "value": "0x6ad3b5c230021063bd5bd6b07e66d3117b0becc1a6faf336a328b228ac133566",
     "hash": "keccak256",
-    "preimage_bytes": 152,
+    "preimage_bytes": 234,
     "order": [
       "persona",
-      "x-sagi.engine"
+      "x-sagi.engine",
+      "x-sagi.knowledge"
     ],
     "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
   },
@@ -125,21 +142,21 @@
     "leaves": 64,
     "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
     "padding": "keccak256(b'')",
-    "populated": 2,
-    "root": "0xa781a0a8477f29d7ab6dddbd28c2a0a6fb72634552eef7c2ace01d9ccfa7c0e5",
+    "populated": 3,
+    "root": "0x1977d0c00e211365a63f975bac89696f8bbf2422bd38ef8d3b23a000551a8094",
     "ternary_head": "persona",
     "ternary_head_index": 0
   },
   "rung": {
     "value": "referenced",
     "evidence": {
-      "locator": "github.com/AgenticPlace/sAGI@7dfa8037e256673137934ff0add2e814af7a6b43",
+      "locator": "github.com/AgenticPlace/sAGI@6035ebd969eb5e493f10848a6027e0875583c4ef",
       "locator_holds": [
-        "persona"
+        "persona",
+        "x-sagi.engine",
+        "x-sagi.knowledge"
       ],
-      "locator_lacks": [
-        "x-sagi.engine"
-      ],
+      "locator_lacks": [],
       "commitTx": null,
       "dataTx": null,
       "attestation": null
@@ -147,11 +164,11 @@
   },
   "license": "MIT (drAIML 2.0, (c) PYTHAI)",
   "identity": {
-    "thot": "thot:74d69c3db0c63320a40485229a7a60f0207183b40df2083cf790715774b907a5",
-    "cid": "bafkreidu22od3mgggmqkibefeknhuyhqebyyhnan6iedz54qoflxjoihuu",
-    "name": "thot-bafkreidu22od3mgggmqkibefeknhuyhqebyyhnan6iedz54qoflxjoihuu",
-    "contentRoot": "0xd021dd2234bc005e55ac764376c17e7a859277e4f251e4f211e5da870ac7e217",
-    "canonical_bytes": 3744,
+    "thot": "thot:0af809c8cc7cf71042aaa2a9bb8252750201746eaf1f82c79dcbf2e2d9c48eab",
+    "cid": "bafkreiak7ae4rtd464iefkvcvg5yeutvaiaxi3vpd6bmphol6lrntreovm",
+    "name": "thot-bafkreiak7ae4rtd464iefkvcvg5yeutvaiaxi3vpd6bmphol6lrntreovm",
+    "contentRoot": "0x28e14b0f20cedb35a0877b4ac38917dfc071fbf4171c19b5c444652a7ed285b6",
+    "canonical_bytes": 4539,
     "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
   }
 }

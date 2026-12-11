@@ -1,0 +1,3 @@
+# RAGE's dense leg (meaning): the vectors are searched with numpy. Without it RAGE runs words alone (BM25),
+# and the Elasticsearch leg needs nothing beyond the standard library.
+numpy>=1.24

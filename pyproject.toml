@@ -33,10 +33,11 @@ Repository = "https://github.com/AgenticPlace/sAGI-public"
 [tool.setuptools]
 packages = ["kernel", "kernel.util", "body", "modules", "modules.nvidia", "thirdparty", "thirdparty.storage", "thot", "personas",
             "personas.bankml", "personas.boardroom", "personas.browseml", "personas.jaimla", "personas.luvai",
-            "personas.mindx", "personas.savante", "personas.suntsu", "personas.draiml", "sagiml"]
+            "personas.mindx", "personas.savante", "personas.suntsu", "personas.draiml", "sagiml", "rage"]
 
 [tool.setuptools.package-data]
 sagiml = ["catalog.json"]
+rage = ["sources.json", "knowledge/*.json", "web/*.js", "web/*.css", "LICENSE"]
 personas = ["registry.json", "README.md", "*/*.persona", "*/*.json", "*/*.agent", "*/*.prompt", "*/*.model",
             "*/*.tool", "*/*.faice", "*/*.voaice", "*/*.agency", "*/*.attribute", "*/*.aiml", "*/*.verse.xml",
             "*/LICENSE", "*/.claude/skills/sagi/SKILL.md", "*/*.txt"]

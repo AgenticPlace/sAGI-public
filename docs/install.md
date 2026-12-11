@@ -34,7 +34,7 @@ To use another interpreter: `PYTHON=python3.12 ./install.sh`.
 The last lines look like this:
 
 ```
-sAGI 1.0.1 installed
+sAGI 1.0.2 installed
 local model for this machine: bonsai-8b (1.16 GB) — fetch with: .venv/bin/python -m sagiml fetch bonsai-8b
 bankml: not built — see docs/install.md (path A) to answer from local models
 run:  .venv/bin/python run.py   →  http://localhost:8081   (guide: docs/install.md, USAGE.md)

@@ -47,7 +47,8 @@
       "manifest": "draiml.thot.json",
       "engine": "personas.draiml.engine",
       "facets_extra": {
-        "x-sagi.engine": "engine.py"
+        "x-sagi.engine": "engine.py",
+        "x-sagi.knowledge": "../../rage/knowledge/health.json"
       }
     },
     {

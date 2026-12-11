@@ -1820,6 +1820,16 @@
     "url": "https://github.com/AgenticPlace/ROMA"
    },
    {
+    "name": "AgenticPlace/sAGI-public",
+    "description": "sAGI: the self-modifying agent. The engine carries personas (Savante, drAIML, ...) with THOT manifests; local 1-bit models via bankML.",
+    "private": false,
+    "fork": false,
+    "archived": false,
+    "language": "Rust",
+    "pushed": "2026-12-11",
+    "url": "https://github.com/AgenticPlace/sAGI-public"
+   },
+   {
     "name": "AgenticPlace/SimpleCoder",
     "description": "SimpleCoder standalone and mindX BDI control ready coding agent",
     "private": false,
@@ -24992,7 +25002,7 @@
     "fork": false,
     "archived": false,
     "language": "HTML",
-    "pushed": "2026-12-10",
+    "pushed": "2026-12-11",
     "url": "https://github.com/GATERAGE/ragebar"
    },
    {
@@ -25004,6 +25014,16 @@
     "language": "Python",
     "pushed": "2025-02-27",
     "url": "https://github.com/GATERAGE/RAGEmini"
+   },
+   {
+    "name": "GATERAGE/ragesAGIbar",
+    "description": "ragesAGIbar — the RAGEbar for sAGI: immersive field 1.4.0 that reads any ragesearch/1 service's /health (corpora, legs incl. Elasticsearch, agent mode). From GATERAGE/ragebar, Apache-2.0.",
+    "private": false,
+    "fork": false,
+    "archived": false,
+    "language": "HTML",
+    "pushed": "2026-12-11",
+    "url": "https://github.com/GATERAGE/ragesAGIbar"
    },
    {
     "name": "GATERAGE/ragflow",
@@ -47085,6 +47105,12 @@
  },
  "core": [
   {
+   "name": "AgenticPlace/sAGI-public",
+   "role": "this repository: the self-modifying agent",
+   "found": true,
+   "private": false
+  },
+  {
    "name": "cryptoAGI/sagi",
    "role": "the sAGI engine; THOT_MANIFEST.md (sagi.thot_manifest/1)",
    "found": true,
@@ -47159,7 +47185,7 @@
  ],
  "totals": {
   "owners": 100,
-  "repos": 4688,
+  "repos": 4690,
   "private": 0
  }
 }

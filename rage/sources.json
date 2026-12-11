@@ -1,0 +1,73 @@
+{
+  "schema": "sagi.rage_sources/1",
+  "$comment": "Every corpus RAGE may ingest, pinned: Hugging Face revision (40 hex), file, size and sha256. A file that does not match its pin is refused. Licences were read from each dataset card and repository on 2026-12-11. Refused sources are kept with the reason, so they are not searched for again.",
+  "topics": {
+    "health": {
+      "about": "openly licensed health passages for drAIML: medical QA, findings and first aid",
+      "for_personas": ["draiml"],
+      "sources": [
+        {
+          "id": "draiml-evidence",
+          "repo": "PYTHAI/drAIML-evidence",
+          "kind": "dataset",
+          "revision": "c7c572f956cb1517615b09935377e19b26adf658",
+          "path": "passages.json.gz",
+          "bytes": 10416957,
+          "sha256": "fdd393d9fbe2315d3e3fa87bf3b4bc85e3970faf8a481f2cd1a09b1c7f3f6957",
+          "format": "draiml-evidence",
+          "licence": "per passage: the licence of its source dataset (12 sources, each MIT, Apache-2.0, CC-BY or CC0; listed inside the file)",
+          "note": "drAIML 2.0's own retrieval corpus (built by drAIML 2.0's scripts/build_index.py). Exam-style and synthetic passages are learning material, not clinical guidance."
+        },
+        {
+          "id": "firstaidqa",
+          "repo": "i-am-mushfiq/FirstAidQA",
+          "kind": "dataset",
+          "revision": "db31f5928713a66eeeb41384a65a50b961f9bcbd",
+          "path": "firstaidqa_v1.json",
+          "bytes": 2256943,
+          "sha256": "4fe7d060ce21f2b3af5d7d0e2c0b0eee48d0e1b92854c9bec913b5f1f9499c29",
+          "format": "qa-list",
+          "licence": "CC-BY-4.0",
+          "attribution": "FirstAidQA, i-am-mushfiq (Hugging Face), CC BY 4.0",
+          "note": "5,550 synthetic first-aid question/answer pairs."
+        }
+      ]
+    },
+    "lineage": {
+      "about": "the published improvement loops of Savante and Jaimla: question, answer and carrier per turn",
+      "for_personas": ["savante", "jaimla"],
+      "sources": [
+        {
+          "id": "savante-loop",
+          "repo": "PYTHAI/savante-loop",
+          "kind": "dataset",
+          "revision": "ab61634beb6dcbae93569f63474cb86cdaa88549",
+          "path": ".history",
+          "bytes": 37269,
+          "sha256": "28f4f27fb12233be47571e71a7d98fcae57820a7b1d1e4ffbeade28c09816542",
+          "format": "skill-history",
+          "licence": "MIT"
+        },
+        {
+          "id": "jaimla-loop",
+          "repo": "PYTHAI/jaimla-loop",
+          "kind": "dataset",
+          "revision": "6d28897635fbbd49fac9d5508c1f621ca30ac14b",
+          "path": ".history",
+          "bytes": 6371,
+          "sha256": "434c1e7f8ea40b3b0840bda7e3bca9f84e1d9c4ef83a881c29d558e3336bb8e3",
+          "format": "skill-history",
+          "licence": "MIT"
+        }
+      ]
+    }
+  },
+  "refused": [
+    {"repo": "keivalya/MedQuad-MedicalQnADataset", "why": "no licence stated"},
+    {"repo": "lavita/MedQuAD", "why": "no licence stated"},
+    {"repo": "medalpaca/medical_meadow_health_advice", "why": "no licence stated"},
+    {"repo": "lextale/FirstAidInstructionsDataset", "why": "no licence stated"},
+    {"repo": "medalpaca/medical_meadow_wikidoc_patient_information", "why": "licence given only as \"cc\", which names no particular licence"},
+    {"repo": "PYTHAI/mindX-docs", "why": "licence \"other\": the operator's call, not taken by default"}
+  ]
+}

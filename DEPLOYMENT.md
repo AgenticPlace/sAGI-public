@@ -31,6 +31,10 @@ A release candidate is the commit that would be tagged `vX.Y.Z`. Each gate names
 - Since v1.0.1 the public repository is AgenticPlace/sAGI-public. Its tree is built with
   `tools/public_export.sh vX.Y.Z OUTDIR`, which does the above and ends with `tools/public_scan.py`: any
   private repository name in the built tree (beyond the accepted provenance names) fails the export.
+  Commit the built tree with `git add -A --force`: vendored sources carry their own `.gitignore` files, and a
+  plain `git add -A` silently left 62 tracked files out of the first public commit. Check that
+  `git ls-files` equals the release's `git ls-tree -r --name-only` minus the scrubbed paths, then push, tag
+  `vX.Y.Z` and `state0`, and release.
 
 ### Gate 3: fresh install
 - In a new scratch directory: clone, run `./install.sh`, and see `sAGI X.Y.Z installed`.

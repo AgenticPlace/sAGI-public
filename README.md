@@ -1,6 +1,6 @@
 # sAGI — a self-modifying AGI
 
-![version](https://img.shields.io/badge/version-1.0.1-informational) ![license](https://img.shields.io/badge/license-BANKON%20(Modified%20MIT)-green) ![python](https://img.shields.io/badge/python-%E2%89%A53.10-blue) [![PYTHAI on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-PYTHAI-yellow)](https://huggingface.co/PYTHAI)
+![version](https://img.shields.io/badge/version-1.0.2-informational) ![license](https://img.shields.io/badge/license-BANKON%20(Modified%20MIT)-green) ![python](https://img.shields.io/badge/python-%E2%89%A53.10-blue) [![PYTHAI on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-PYTHAI-yellow)](https://huggingface.co/PYTHAI)
 
 **sAGI** is the agent you interact with. It takes an input and shows a response, and it can **rewrite its own
 source code**. Every self-edit has to keep those two invariants: it can still take an input and still show a
@@ -27,6 +27,7 @@ skills/   (operator skill snapshots: kept in the private development repository,
 thot/     sagi.thot_manifest/1: verify · identify · bind · store · inft-plan (offline, zero-dependency keccak)
 personas/ the .persona set sAGI can carry (registry.json); each with a THOT manifest
 sagiml/   sAGIML: verified local models from Hugging Face (browseML + bankML pins), served by bankML
+rage/     RAGE: pinned corpora by topic, ragesearch/1 BM25 on disk, knowledge records (python -m rage)
 tools/    repo_map.py · repos.txt (the repository list, estate core first)
 tests/    recovery · local engine · storage · nvidia · prompt · rollover · sandbox · invariant · governor
 savante/  Savante on Bonsai: the local 1-bit / ternary oversight runtime + its page mirror
@@ -103,6 +104,7 @@ numbers; see [docs/versioning.md](docs/versioning.md).
 - [docs/gitmind.md](docs/gitmind.md): permanence of memory, state0, rollback, history, forget, backups.
 - [docs/sagiml.md](docs/sagiml.md): sAGIML, the verified local models (Hugging Face → browseML/bankML pins → bankML serve).
 - [docs/personas.md](docs/personas.md): sAGI as the engine, personas as identities, THOT with or without an iNFT.
+- [docs/rage.md](docs/rage.md): RAGE: pinned, openly licensed corpora by topic, ingested into knowledge drAIML cites.
 - [docs/savante-bonsai.md](docs/savante-bonsai.md): the local Savante runtime on 1-bit / ternary Bonsai.
 - [docs/versioning.md](docs/versioning.md): the rollover rule, how to release, and the three version numbers.
 - [CHANGELOG.md](CHANGELOG.md)

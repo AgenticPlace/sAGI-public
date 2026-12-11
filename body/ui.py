@@ -65,6 +65,11 @@ def render(ctx) -> None:
             ui.select(['sAGI'] + ctx.mind.personas(), value=ctx.mind.persona or 'sAGI',
                       on_change=_pick_persona).props('dense options-dense borderless') \
                 .classes('text-caption').style('min-width: 110px').tooltip('persona: who the sAGI engine speaks as')
+        try:                                     # the RAGEbar, wired to sAGI's own RAGE search
+            from body import rage_bar
+            rage_bar.mount(ctx)
+        except Exception:
+            pass
         ui.button(icon='dark_mode', on_click=dark.toggle).props('flat round dense') \
             .tooltip('toggle dark / light')
         if admin is not None:

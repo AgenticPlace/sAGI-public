@@ -154,6 +154,41 @@ _SIZE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*([bm])(?![a-z])", re.I)
 MAX_PREMISES = 8
 
 
+# drAIML 2.0 (consult.py at 308911d), copied unchanged: the compact notes line and the evidence block's head
+COMPACT_NOTES = ("Background notes from open medical datasets. Use a note only if it is about the same problem, "
+                 "and then cite it as [n]; otherwise ignore the notes:")
+EVIDENCE_HEAD = "EVIDENCE (openly licensed passages retrieved for this question; cite as [n] if used):"
+EVIDENCE_TOPIC = "health"
+LEG_NAMES = {"bm25": "words", "dense": "meaning", "es": "elasticsearch"}           # rage/sources.json: drAIML-evidence + FirstAidQA
+
+
+EVIDENCE_BUDGET = 8.0      # seconds for the whole search (DRAIML_EVIDENCE_BUDGET); past it, words alone
+
+
+def evidence_for(text: str, session: Dict[str, Any], mode: Dict[str, Any], k: int,
+                 emergency: bool = False) -> Dict[str, Any]:
+    """RAGE evidence for this question, as drAIML 2.0 retrieves it: the question, the previous thing the person
+    said, and the mode's focus words. DRAIML_EVIDENCE=0 turns it off. Never raises. An emergency is searched by
+    words alone (local, milliseconds): the crisis banner never waits on an embedder or on Elasticsearch, and
+    nothing of an emergency leaves the machine for retrieval. Other turns get every leg within the budget."""
+    if (os.environ.get("DRAIML_EVIDENCE") or "1").strip() == "0":
+        return {"hits": [], "note": None}
+    try:
+        import rage
+        prev = (session.get("premises") or [""])[-1]
+        q = f"{text} {prev} {mode.get('focus', '')}"[:2000]
+        if emergency:
+            return rage.evidence(EVIDENCE_TOPIC, q, k, legs=["bm25"])
+        return rage.evidence(EVIDENCE_TOPIC, q, k,
+                             budget=float(os.environ.get("DRAIML_EVIDENCE_BUDGET") or EVIDENCE_BUDGET))
+    except Exception as e:                       # retrieval is help, never a reason to fail an answer
+        return {"hits": [], "note": f"evidence search failed: {e}"}
+
+
+def _passage_text(h: Dict[str, Any]) -> str:
+    return (f"{h['title']} — " if h.get("title") else "") + (h.get("text") or "")
+
+
 def model_size_b(model: Optional[str]) -> Optional[float]:
     """Parameters in billions, read from the model's name (Bonsai-1.7B-Q1_0.gguf → 1.7); None if not named."""
     sizes = [float(n) / (1000 if u.lower() == "m" else 1) for n, u in _SIZE.findall(model or "")]
@@ -282,6 +317,11 @@ def before(text: str, session: Optional[Dict[str, Any]] = None, model: Optional[
                            "said": " ".join(premises + [text])}
     if t["emergency"]:
         out["banner"] = banner(t["categories"])
+    ev = evidence_for(text, session, mode, 2 if compact else 6, emergency=t["emergency"])
+    hits = ev["hits"][:2] if compact else ev["hits"]
+    out["evidence"] = [{"n": i, "source": h.get("source"), "ref": h.get("ref"), "url": h.get("url"),
+                        "legs": sorted((h.get("ranks") or {}).keys())} for i, h in enumerate(hits, 1)]
+    out["evidence_note"] = ev["note"]
     if compact:                                  # drAIML 2.0's _prepare_compact: short prompt, last exchange only
         sys = COMPACT_PROMPT.format(role=mode["role"], parts=mode["parts"]) + f" The reader is a {audience}."
         if t["emergency"]:
@@ -289,12 +329,19 @@ def before(text: str, session: Optional[Dict[str, Any]] = None, model: Optional[
         earlier = [p for p in premises if _related(p, text)]
         if earlier:                              # a 1.7B model mixes an unrelated earlier topic into the answer
             sys += f" Earlier the person said: {earlier[-1][:300]}"
+        if hits:                                 # drAIML 2.0: at most 2 notes of 300 characters
+            sys += "\n" + COMPACT_NOTES + "\n" + "\n".join(f"[{i}] {_passage_text(h)[:300]}"
+                                                         for i, h in enumerate(hits, 1))
         out.update(system=sys, replace_system=True)
     else:
         parts = [mode["brief"]] if mode["brief"] else []
         parts.append(AUDIENCES[audience])
-        parts.append("No EVIDENCE passages are provided in this consultation: answer from general medical "
-                     "knowledge, marked as such, and never invent studies, statistics or guidelines.")
+        if hits:                                 # drAIML 2.0's evidence_block (cap 900 characters a passage)
+            parts.append("\n".join([EVIDENCE_HEAD] + [f"[{i}] ({h.get('source')}) {_passage_text(h)[:900]}"
+                                                     for i, h in enumerate(hits, 1)]))
+        else:
+            parts.append("No EVIDENCE passages are provided in this consultation: answer from general medical "
+                         "knowledge, marked as such, and never invent studies, statistics or guidelines.")
         if premises:
             parts.append("What the person has told you earlier in this consultation (do not ask again what is "
                          "answered here):\n" + "\n".join(f"- {p[:500]}" for p in premises[-5:]))
@@ -352,6 +399,15 @@ def after(answer: str, pre: Dict[str, Any], session: Optional[Dict[str, Any]] = 
     """Run after the model: the Socratic questions (when needed), the Hippocratic review, the disclaimer."""
     session = session if session is not None else {}
     tail = []
+    if pre.get("evidence"):
+        tail.append("**Evidence searched** (RAGE over the health corpus: words, meaning and any other leg, joined "
+                    "by rank; [n] as cited above):\n"
+                    + "\n".join(f"- [{e['n']}] {e['source']} · {e['ref']}" + (f" · {e['url']}" if e.get("url") else "")
+                                 + (f" · {'+'.join(LEG_NAMES.get(l, l) for l in e['legs'])}" if e.get("legs") else "")
+                                 for e in pre["evidence"]))
+    elif pre.get("evidence_note") and session.get("evidence_note_shown") != pre["evidence_note"]:
+        session["evidence_note_shown"] = pre["evidence_note"]      # said once per consultation, not every turn
+        tail.append(f"*No evidence passages: {pre['evidence_note']}.*")
     asked: List[str] = session.setdefault("asked", [])
     new_asked: List[str] = []
     if not pre.get("triage", {}).get("emergency") and not _HAS_QUESTIONS.search(answer or ""):
@@ -376,7 +432,8 @@ def after(answer: str, pre: Dict[str, Any], session: Optional[Dict[str, Any]] = 
             mem.record({"persona": "draiml", "said": pre.get("question", ""), "answer": answer or "",
                         "asked": new_asked, "emergency": bool(pre.get("triage", {}).get("emergency")),
                         "triage": pre.get("triage", {}).get("categories", []), "flags": flags,
-                        "model": pre.get("model"), "compact": pre.get("compact")})
+                        "model": pre.get("model"), "compact": pre.get("compact"),
+                        "evidence": [e["ref"] for e in pre.get("evidence") or []]})
         except Exception as e:                   # say so; never pretend the turn was kept
             tail.append(f"*This turn was not kept in {mem.label}'s memory: {e}*")
     return "\n\n" + "\n\n".join(tail) + DISCLAIMER

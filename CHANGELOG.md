@@ -2,6 +2,50 @@
 
 Versions add 0.0.1 per release; each digit rolls over at 10 (see [docs/versioning.md](docs/versioning.md)).
 
+## v1.0.2 — 2026-12-11
+
+**RAGE: corpora by topic, from information into knowledge** ([docs/rage.md](docs/rage.md))
+- `rage/`: a pinned catalogue (`rage/sources.json`, `sagi.rage_sources/1`) of four openly licensed Hugging
+  Face sources in two topics, `health` and `lineage`, with the refused sources and why.
+- `python -m rage ingest TOPIC`: fetch at a fixed revision, refuse any file that differs from its pin (size
+  and sha256), check the disk first, index, and write the knowledge record (`sagi.rage_knowledge/1`). The record
+  is reproducible byte for byte.
+- `rage/index.py`: ragesearch/1's BM25 in SQLite, equal to `ragesearch.BM25` bit for bit (tested, and checked
+  over all 48,630 health passages); `rage/ragesearch.py` vendored unchanged (Apache-2.0).
+- drAIML cites evidence: drAIML 2.0's EVIDENCE block, or its compact notes for small models, and a list of the
+  passages searched. A corpus not ingested is said once; `SAGI_RAGE_AUTO=1` ingests it in the background.
+- drAIML THOT generation 4 binds `rage/knowledge/health.json` as `x-sagi.knowledge` (parent: generation 3,
+  as published in v1.0.1). `bind_personas.py` describes each custom facet.
+- Tests isolate themselves from the corpora ingested on the machine.
+
+**RAGE: meaning, Elasticsearch, agent mode, and the RAGEbar wired**
+- The dense leg (`rage/dense.py`): all-minilm through the local Ollama (384 dimensions), int8 vectors keyed by
+  sha256(model‖dims‖text) in a store that refuses another model, dimension count or build; `python -m rage
+  embed TOPIC [--first SOURCE]` fills it resumably. Measured: the burn question's top 4 went from gas fumes,
+  OCD, indoor air and electrical burns to four burn first-aid answers.
+- The Elasticsearch leg (`rage/es.py`, stdlib HTTP): `python -m rage es-push TOPIC`, then `es` among the legs
+  when `SAGI_ES_URL` is set.
+- `rage/fuse.py`: every leg joined by RRF in the ragesearch/1 envelope; a failing leg says why and drops out.
+  Agent mode: route, widen the words from the index's own vocabulary, retrieve, answer with [n] citations.
+- `rage/service.py`: ragesearch/1 over HTTP (`/health`, `/search`, `mode=agent`); `python -m rage serve` on
+  loopback, and `/ragesearch` in sAGI's page, where agent mode answers with sAGI's model.
+- The RAGEbar (GATERAGE/ragesAGIbar immersive field 1.4.1, Apache-2.0, licence text in `rage/LICENSE`) behind
+  the page's **RAGE** button and "/": corpora, legs and modes from the service; a search · agent switch. It runs
+  **sealed**: the browser asks nothing of any host but sAGI's page (no remote scripts, DeltaVerse, LUVping, GitHub
+  personas, atlas, WordPress or browser dictation); only http(s) result links are kept.
+- drAIML's evidence comes through every leg with the words widened; the list of passages names the legs that
+  found each. **Where it goes:** to `SAGI_EMBED_URL` and `SAGI_ES_URL` when either names another machine (the
+  defaults keep it here). An emergency turn is searched by words alone, so the crisis banner never waits and
+  nothing of an emergency leaves for retrieval; other turns fall back to words after `DRAIML_EVIDENCE_BUDGET`
+  seconds (8). Each patient-memory record now also lists the evidence references used (public corpus
+  references only, no patient data). drAIML.persona says all of this; THOT generation 4 binds it.
+- Guards (from the release review): `/ragesearch` in sAGI's page refuses a foreign Host (DNS rebinding) and any
+  request a browser marks as coming from another site (foreign `Origin`, or `Sec-Fetch-Site` not same-origin), and answers one agent question at a time; the Elasticsearch leg refuses a URL with userinfo,
+  the key over plain http to another machine, and redirects while a key is set, and never echoes the URL; the
+  meaning leg refuses to compare a store with another build of its model, and a fill that cannot name the build
+  stores nothing; sAGI never takes a cloud model by itself.
+- docs/rage.md: a table of what each action sends where.
+
 ## v1.0.1 — 2026-12-11
 
 **sAGI goes public, as AgenticPlace/sAGI-public**

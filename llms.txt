@@ -43,6 +43,7 @@ Rules an agent working in this repository must keep:
 ## Personas and THOT
 
 - [docs/personas.md](docs/personas.md): engine vs persona, prompt order, engine requirements (before/after/SELF_EDIT), THOT with or without an iNFT
+- [docs/rage.md](docs/rage.md): RAGE: pinned corpora by topic (`python -m rage ingest health`), ragesearch/1 BM25 on disk, knowledge records bound as THOT facets
 - [personas/README.md](personas/README.md): the 17 personas, their sources and licences; SunTsu; drAIML
 - [personas/registry.json](personas/registry.json): the registry (sagi.persona_registry/1)
 - [docs/thot.md](docs/thot.md): sagi.thot_manifest/1: verify, identify, bind, store, inft-plan

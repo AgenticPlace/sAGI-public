@@ -28,6 +28,8 @@ in [docs/index.md](docs/index.md#findings-from-the-complete-read).
   - THOT generation 2 with a kept parent, and `engine.py` bound as `x-sagi.engine`.
 - **v1.0.1:** the public repository AgenticPlace/sAGI-public (a scrubbed export, scanned for private names);
   a drAIML `.patient` kept across sessions (`kernel/conversation_memory.py`; local, one person, loopback only).
+- **v1.0.2:** RAGE: corpora by topic (pinned, verified), words + meaning + Elasticsearch joined by rank, agent
+  mode, a ragesearch/1 service, the sealed RAGEbar in sAGI's page; drAIML cites fused evidence.
 
   Steps 2 to 8 carry over to v2.0.0.
 - **v0.1.0**: **sAGIML**, verified local models: Hugging Face pins re-read before download, browseML/models as

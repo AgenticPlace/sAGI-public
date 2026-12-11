@@ -1,0 +1,50 @@
+{
+  "schema": "sagi.rage_knowledge/1",
+  "$comment": "DERIVED OUTPUT of `python -m rage ingest`: regenerable, never hand-edited.",
+  "topic": "lineage",
+  "about": "the published improvement loops of Savante and Jaimla: question, answer and carrier per turn",
+  "for_personas": [
+    "savante",
+    "jaimla"
+  ],
+  "sources": [
+    {
+      "id": "savante-loop",
+      "repo": "PYTHAI/savante-loop",
+      "revision": "ab61634beb6dcbae93569f63474cb86cdaa88549",
+      "path": ".history",
+      "bytes": 37269,
+      "sha256": "28f4f27fb12233be47571e71a7d98fcae57820a7b1d1e4ffbeade28c09816542",
+      "cid": "bafkreibi6tzh7mjcgo7eovy6ogt5td6k4v4cbj5r2hsp7pvn4kgatalfii",
+      "licence": "MIT",
+      "passages": 38
+    },
+    {
+      "id": "jaimla-loop",
+      "repo": "PYTHAI/jaimla-loop",
+      "revision": "6d28897635fbbd49fac9d5508c1f621ca30ac14b",
+      "path": ".history",
+      "bytes": 6371,
+      "sha256": "434c1e7f8ea40b3b0840bda7e3bca9f84e1d9c4ef83a881c29d558e3336bb8e3",
+      "cid": "bafkreicdjqph7dvebm5qqqf5u7r3zkpyjyozytxyhkebykovldrtg25y4m",
+      "licence": "MIT",
+      "passages": 8
+    }
+  ],
+  "passages": 46,
+  "terms": 593,
+  "passages_sha256": "c0f73e8f088bc6fd2c7e3e4ea484198f7747d6655fe15b41071fd66e5ca3b2cd",
+  "passages_rule": "sha256 over, per passage in ingestion order, json.dumps([title, text, ref], ensure_ascii=False) + '\\n'",
+  "search": {
+    "standard": "ragesearch/1",
+    "version": "1.0.0",
+    "sha256": "de4f95f7de4ce4c9d16dc1cf289f0e9f47dc4471837188266fde4c9ef1ed08c8",
+    "leg": "bm25",
+    "k1": 1.2,
+    "b": 0.75,
+    "fusion": {
+      "method": "rrf",
+      "k": 60
+    }
+  }
+}

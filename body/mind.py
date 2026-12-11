@@ -58,6 +58,31 @@ _UI_TERM = re.compile(
 )
 
 
+_CAPS: dict = {}
+
+
+def _embed_only(name: str) -> bool:
+    """True for an Ollama model that embeds but cannot chat (all-minilm, bge-m3, ...): Ollama's own /api/show
+    says so in `capabilities`. Asked once per model; an unanswered question counts as chat-capable."""
+    if not name:
+        return False
+    if name not in _CAPS:
+        import json
+        import urllib.request
+        host = (os.environ.get("OLLAMA_HOST") or "http://127.0.0.1:11434").rstrip("/")
+        if "://" not in host:
+            host = "http://" + host
+        try:
+            req = urllib.request.Request(host + "/api/show", data=json.dumps({"model": name}).encode(),
+                                         headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                caps = json.load(r).get("capabilities") or []
+            _CAPS[name] = "embedding" in caps and "completion" not in caps
+        except Exception:
+            _CAPS[name] = False
+    return _CAPS[name]
+
+
 class Mind:
     """Wraps a chatter for normal answers and coder-model selection."""
 
@@ -68,6 +93,14 @@ class Mind:
         self.chatter = local_engine.from_env() or resolve_chatter(self.api)
         self.provider = getattr(self.chatter, "provider", None)
         self.model = self.chatter.get_current_model() if self.chatter else None
+        if self.provider == "ollama" and _embed_only(self.model):
+            # the daemon's first model can be an embedding model (RAGE's dense leg pulls one): it cannot chat
+            # (a local one only: a choice made here never sends questions off the machine; with none, the
+            # operator picks a model in the menu)
+            names = [n for n in self.models() if not _embed_only(n)]
+            chat = next((n for n in names if not re.search(r"[:-]cloud$", n)), None)   # never a cloud one by itself
+            if chat:
+                self.set_model(chat)
         self.engine_system = _load_system()   # the sAGI engine's own prompt (the coder gets only this)
         self.persona: Optional[str] = None
         self.set_persona(os.environ.get("SAGI_PERSONA") or None)
@@ -151,7 +184,10 @@ class Mind:
                 names = []
         if not names:
             names = list(KNOWN_MODELS.get(self.provider, []))
-        ordered = ([self.model] if self.model else []) + [n for n in names if n != self.model]
+        if self.provider == "ollama":
+            names = [n for n in names if not _embed_only(n)]
+        ordered = ([self.model] if self.model and not (self.provider == "ollama" and _embed_only(self.model))
+                   else []) + [n for n in names if n != self.model]
         seen, out = set(), []
         for n in ordered:
             if n and n not in seen:

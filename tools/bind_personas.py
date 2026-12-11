@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,12 @@ sys.path.insert(0, str(ROOT))
 from thot import manifest as m  # noqa: E402
 
 HOST = "github.com/AgenticPlace/sAGI"
+CUSTOM_FACETS = {
+    "x-sagi.engine": "the persona's engine requirements, run by sAGI (personas/<name>/engine.py: before/after/SELF_EDIT)",
+    "x-sagi.knowledge": "what the persona knows: a RAGE knowledge record (sagi.rage_knowledge/1) naming the pinned "
+                        "corpus it retrieves from: sources, sha256 and CIDs, licences, passage count and digest, "
+                        "and the search standard (ragesearch/1)",
+}
 
 
 def git(*a: str) -> bytes:
@@ -66,7 +73,8 @@ def main(argv=None) -> int:
         data = (d / e["persona"]).read_bytes()
         files = {"persona": e["persona"], **e.get("facets_extra", {})}
         holds = [lab for lab, p in files.items()
-                 if (at := bytes_at_head(f"personas/{e['dir']}/{p}")) is not None and at == (d / p).read_bytes()]
+                 if (at := bytes_at_head(os.path.normpath(f"personas/{e['dir']}/{p}"))) is not None
+                 and at == (d / p).read_bytes()]
         if a.next == e["name"]:
             if not out.exists() or not a.reason.strip():
                 print(f"{e['name']}: --next needs an existing manifest and a --reason")
@@ -79,9 +87,8 @@ def main(argv=None) -> int:
             added = {x["facet"]: x["added_in"] for x in old["facets"]}
             facets = [m.facet_entry(lab, p, (d / p).read_bytes(), added_in=added.get(lab, g + 1))
                       for lab, p in files.items()]
-            custom = [{"facet": lab, "path": p, "description": "the persona's engine requirements, run by sAGI "
-                       "(personas/<name>/engine.py: before/after/SELF_EDIT)"} for lab, p in files.items()
-                      if lab not in m.CORE_ORDER]
+            custom = [{"facet": lab, "path": p, "description": CUSTOM_FACETS.get(lab, "a custom facet")}
+                      for lab, p in files.items() if lab not in m.CORE_ORDER]
             doc = m.bind(
                 bundle={**old["bundle"], "generation": g + 1, "parent": old["identity"]["cid"],
                         "parent_reason": a.reason.strip()},
