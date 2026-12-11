@@ -1,0 +1,33 @@
+{
+ "format": "faice/1",
+ "id": "jaimla",
+ "label": "JAIMLA",
+ "engine": "faicey",
+ "landmarker": null,
+ "landmarker_reason": "nothing was landmarked; no image of Jaimla has been processed",
+ "measured": null,
+ "fprint": null,
+ "provenance": {
+  "source": "",
+  "measuredAt": "",
+  "tool": "faice/1 — nothing measured",
+  "reason": "Jaimla's face has never been captured. There is no photograph, no landmark set, and therefore no faceprint. jaimla.persona embodiment.face.faceprint is null for the same reason, and its note says faicey prints a face only from a webcam or an image.",
+  "deciding_experiment": "Run faicey /clone-face against a real image of the face Jaimla is meant to wear, and record the twelve ordered ratios, their toFixed18 encoding, the precisionScore, and the resulting hash with its params. Only that fills these fields."
+ },
+ "render": null,
+ "render_reason": "no rendering hint is specified for the face; the voice rendering is bound separately, by digest, in jaimla.persona token.intelligence.voice_rendering",
+ "synthesis": null,
+ "synthesis_reason": "a seam, not a feature: nothing here implements a face generator",
+ "persona_print": null,
+ "persona_print_reason": "null BY CONSTRUCTION. faicey personaPrint() throws when both modalities are absent (mindX faicey/src/face_clone/persona.js:44). The face is unmeasured. The one voice measurement that exists is of a piper rendering (en_GB-jenny_dioco-medium), not of Jaimla, and fusing it would fingerprint the synthesiser. No modality of Jaimla exists to fuse.",
+ "_why": [
+  "Nulls mean nothing was measured. A faceprint is a hash of twelve ratios from a real",
+  "measurement, so a fabricated one is indistinguishable from a real one until somebody",
+  "tries to reproduce it. That is why a plausible value here would be a defect, not a",
+  "placeholder.",
+  "",
+  "Encoding note for whoever fills this in: faice uses toFixed18 (nine real decimals, then",
+  "padded with nine zeros), while voaice uses floor(v * 1e18) with a float 1e18. They",
+  "disagree in the low digits on purpose. Do not write a shared helper."
+ ]
+}

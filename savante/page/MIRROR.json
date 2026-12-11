@@ -1,0 +1,25 @@
+{
+  "$comment": "Written by mindX scripts/sync_savante_hf.py. This repository is a MIRROR; the canon wins.",
+  "canon": {
+    "repo": "https://github.com/cryptoAGI/savante",
+    "commit": "5544fa783e191371cc308c71fb4da0816ae640e7",
+    "commit_date": "2026-09-25T22:50:38-07:00"
+  },
+  "engine": {
+    "repo": "https://github.com/cryptoAGI/sagi",
+    "commit": "3eed201324e5dbd66275cdca94bb018bf279824b",
+    "commit_date": "2026-09-25T22:24:17-07:00"
+  },
+  "mirrored_at": "no wall-clock time by design: this file must be byte-identical for the same two commits, so a re-run with nothing new publishes nothing. When this mirror was written is the Hugging Face commit's own date.",
+  "canon_verifier_at_that_commit": {
+    "verdict": "APPROVE_WITH_CONDITIONS",
+    "detail": "23 known, 1 not yet known (mirror md5, expected off the author's host)",
+    "note": "run off the author's host, so the mindX mirror md5 (step 5) is a condition rather than a check; any FAIL aborts the sync"
+  },
+  "proof": "PROOF.sha256: 51 of 51 files match",
+  "not_proven": [
+    "who wrote these bytes (nothing is signed)",
+    "when (only git and Hugging Face timestamps)",
+    "any pin or mint (nothing is pinned; token.status is not_yet_minted)"
+  ]
+}

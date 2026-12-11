@@ -1,0 +1,137 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.ciso",
+    "officer": "Chief Information Security Officer",
+    "generation": 1,
+    "parent": null,
+    "parent_reason": "genesis: the first manifest of ciso in sAGI's persona set; source github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/ciso.persona)"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "ciso.persona",
+      "bytes": 1386,
+      "sha256": "6143bf02a044cc7e57a8eb4dac246106850e12e1e66adee4ce18b7a22094d6bd",
+      "cid": "bafkreidbio7qficezr7fpkhljwwciyigquhbfypgnlpojtqyw6rcbfgwxu",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [],
+  "bundle_root": {
+    "value": "0x617a4e91b7bb07d8e36a2cd35eb6ce70ed02fa39f9c3bec422bb8c4e6519a78e",
+    "hash": "keccak256",
+    "preimage_bytes": 73,
+    "order": [
+      "persona"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 1,
+    "root": "0x08d99131892c410e26fab2fc39bab8f3e0b1f9c4d59e34f7c36c90a397980c5d",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@5f9a065f78841d0b34e7f3cd81581ada0e1e47d0",
+      "locator_holds": [
+        "persona"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+  "identity": {
+    "thot": "thot:6c706372c09263e2ec29d5044e78d4bfd3e9aac46adb4ffb557d92557261dca4",
+    "cid": "bafkreidmobrxfqesmproykovarhhrvf72pu2vrdk3nh7wvl5sjkxeyo4uq",
+    "name": "thot-bafkreidmobrxfqesmproykovarhhrvf72pu2vrdk3nh7wvl5sjkxeyo4uq",
+    "contentRoot": "0x1ce63bac9bbf4f74d54b4bb0849c69084a440f2611fe8ec0549d1bda99e549ab",
+    "canonical_bytes": 3216,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

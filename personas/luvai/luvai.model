@@ -1,0 +1,26 @@
+# Inference facet for blockchain.luvai — NO model pinning, and no weights to pin.
+# Shape per mindX agents/blockchain/template.model. The logical name is resolved
+# at call time by the self-aware selector, which cascades to local Ollama on
+# failure (template.model's own note).
+#
+# Install: cp luvai.model <mindX>/agents/blockchain/luvai.model
+#
+# pinned stays false because nothing exists to pin. luvai.agency (state) records
+# "no served weights", and a search of this host for anything named luvai
+# (find / -iname '*luvai*', 2026-09-14) found only the six facets this bundle was
+# promoted from and a backup copy of them: no weights, no voice, no face.
+# The persona's third desire, to be imprinted into a small model, is stated
+# there as intent and not as a completed fact.
+#
+# This facet may change to pinned: true only together with a weights: line that
+# carries the served weights' sha256. bind/luvai_bind.py refuses a pin without one.
+#
+# The floor needs no model at all: luvai.aiml answers every persona exchange and
+# task battery question from pattern categories, and the binder checks that.
+model_facet: blockchain.luvai
+task_class: general          # general | reasoning | code_generation | simple_chat
+logical_model: auto          # 'auto' => selector decides; never hard-pin a provider
+pinned: false
+weights: null
+weights_reason: "no served weights exist for this persona; nothing is pinned, so no digest is recorded"
+note: "a policy, not weights; the AIML rendering is the model-free floor"

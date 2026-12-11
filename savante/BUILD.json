@@ -1,0 +1,22 @@
+{
+ "built": "2026-09-26T22:17:01Z",
+ "from_commit": "v1.0.0-ethglobal-832-gb36a39a8b-dirty",
+ "home": "savante/",
+ "llama_cpp": {
+  "tag": "b11192",
+  "release_sha256": "34cf6fa5de9da0db3932c78fe15fed2fbca17451e665dac0a4f6a3c8fc881ec7",
+  "server": "savante/bonsai/llama-b11192/llama-server"
+ },
+ "model": {
+  "key": "bonsai-8b",
+  "label": "Bonsai-8B · Q1_0 (1-bit)",
+  "path": "savante/bonsai/models/Bonsai-8B-Q1_0.gguf",
+  "sha256": "284a335aa3fb2ced3b1b01fcb40b08aa783e3b70832767f0dd2e3fdfa134bd54"
+ },
+ "page": {
+  "source": "mindx/savante/space_static",
+  "files": 29,
+  "lfs_pointers_not_content": []
+ },
+ "$comment": "A record of the reference local build (2026-09-26). Paths are relative to the repo root; savante/bonsai/ is gitignored. See docs/savante-bonsai.md."
+}

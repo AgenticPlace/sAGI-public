@@ -1,0 +1,39 @@
+BANKON License (Modified MIT)
+(c) Professor Codephreak — All Rights Preserved
+
+sAGI — a self-modifying AGI
+A PYTHAI project · released under the BANKON License · built alongside RAGE
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+1. NOTICE: The above copyright notice and this permission notice shall
+   be included in all copies or substantial portions of the Software.
+
+2. SELF-MODIFICATION AT YOUR OWN RISK: sAGI can rewrite its own code.
+   You choose the models, keys and providers it uses, and you are
+   responsible for what it changes on your machine. Each participant is
+   their own sovereign identity and is their own BANKON.
+
+3. ATTRIBUTION: When you redistribute the Software, keep credit to
+   Professor Codephreak, PYTHAI and BANKON. The names sAGI, RAGE, BANKON
+   and PYTHAI identify their projects. This license does not grant an
+   endorsement or the right to present a modified version as the
+   original.
+
+4. SCOPE: This license covers sAGI's own code and documentation.
+   Bundled components and dependencies, such as the Savante canon from
+   cryptoAGI/savante (MIT), keep their own licenses.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

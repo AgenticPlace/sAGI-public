@@ -1,0 +1,137 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.browseml",
+    "officer": "browseML",
+    "generation": 1,
+    "parent": null,
+    "parent_reason": "genesis: the first manifest of browseml in sAGI's persona set; source github.com/cryptoAGI/bankonOSML@c97c54e4e5693b485183cdc84cf91ec8473c7cca (web/browseml.persona)"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "browseml.persona",
+      "bytes": 2178,
+      "sha256": "2363168b7beaa2aea018f033e9f17764f91603a90ea730d7e3203788aa565e97",
+      "cid": "bafkreibdmmliw67kukxkaghqgpu7c53e7elahkiou4ynpyzag6ekuvs6s4",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [],
+  "bundle_root": {
+    "value": "0xcc1053a0c2cab93a65abe8c6013fb76b73dad5ae535f44a368f801a3d8a2babb",
+    "hash": "keccak256",
+    "preimage_bytes": 73,
+    "order": [
+      "persona"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 1,
+    "root": "0x310c9871dc61b5d7d933f095feb266231e616e4b8e44049e539ad69c53225c77",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@5f9a065f78841d0b34e7f3cd81581ada0e1e47d0",
+      "locator_holds": [
+        "persona"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "MIT OR Apache-2.0",
+  "identity": {
+    "thot": "thot:bd4e25648392cb48d3f0b0dfca4705f86e549c8803892248ece92e41f6f56d2a",
+    "cid": "bafkreif5jyswja4sznenh4fq37feobpynzkjzcadrerer3hjfza7n5lnfi",
+    "name": "thot-bafkreif5jyswja4sznenh4fq37feobpynzkjzcadrerer3hjfza7n5lnfi",
+    "contentRoot": "0x9ad0846b5c19ebb5d08cc787c35e5a1e4a4f61e5b622689a8b796892577ff372",
+    "canonical_bytes": 3107,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

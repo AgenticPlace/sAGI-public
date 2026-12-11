@@ -1,0 +1,137 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.cfo",
+    "officer": "Chief Financial Officer",
+    "generation": 1,
+    "parent": null,
+    "parent_reason": "genesis: the first manifest of cfo in sAGI's persona set; source github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/cfo.persona)"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "cfo.persona",
+      "bytes": 1237,
+      "sha256": "0b0f85574ad6d90dc43d1b739b285e672a0c0f46a1f380ca66f49a8118564546",
+      "cid": "bafkreialb6cvosww3eg4ipi3oonsqxthfiga6rvb6oamuzxutkarqvsfiy",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [],
+  "bundle_root": {
+    "value": "0xf341e02c2404ef6877c95836af6b1d5b4a25311f3fe6bbd3fef168ec11b0d57e",
+    "hash": "keccak256",
+    "preimage_bytes": 73,
+    "order": [
+      "persona"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 1,
+    "root": "0xf49656a53f36d678c94736743c534b5acceed0f7fab2b136d23a210f115bc99f",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@5f9a065f78841d0b34e7f3cd81581ada0e1e47d0",
+      "locator_holds": [
+        "persona"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+  "identity": {
+    "thot": "thot:94021b843cfaf0d63e835c89cc7c0f0112287d55ea860ea8f1370a731258933d",
+    "cid": "bafkreieuainyiph26dld5a24rhghydybciuh2vpkqyhkr4jxbjzrewethu",
+    "name": "thot-bafkreieuainyiph26dld5a24rhghydybciuh2vpkqyhkr4jxbjzrewethu",
+    "contentRoot": "0x6b78cd484c4d0cf9c171cb0d4b800a4f73d8aaf0a6b5cde9a3beca58eb2d0695",
+    "canonical_bytes": 3201,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.draiml",
+    "officer": "drAIML",
+    "generation": 1,
+    "parent": null,
+    "parent_reason": "genesis: the first manifest of draiml in sAGI's persona set; source huggingface.co/spaces/PYTHAI/drAIML@308911d (prompt_v2.txt copied unchanged; red flags, crisis lines and modes in engine.py, unchanged); persona file authored here"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "drAIML.persona",
+      "bytes": 4244,
+      "sha256": "804b603734f3b326b08cc02ef4003434b96e5f66473be2908c32a219b55d89ed",
+      "cid": "bafkreieajnqdonhtwmtlbdgaf32aanbuxfxf6zshhprjbdbsuim3kxmj5u",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [],
+  "bundle_root": {
+    "value": "0xbb099b81357853b14b4520c32703ddc10edebd0f40d48c5f42e6caf1433e8605",
+    "hash": "keccak256",
+    "preimage_bytes": 73,
+    "order": [
+      "persona"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 1,
+    "root": "0xc3486a8c4635e9e59bdb0618b130f8d81176b3d6d8276c39174d5723a0b61d5e",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@6c4c7f06182fae7c8435a20bb0003579e7bc0914",
+      "locator_holds": [
+        "persona"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "MIT (drAIML 2.0, (c) PYTHAI)",
+  "identity": {
+    "thot": "thot:10a52f49467cdaa0315a0baf8769ba5b7a838739ea99bf7dff7373e23a9b51fc",
+    "cid": "bafkreiaquuxusrt43kqdcwqlv6dwtos3pkbyoopktg7x373toprdvg2r7q",
+    "name": "thot-bafkreiaquuxusrt43kqdcwqlv6dwtos3pkbyoopktg7x373toprdvg2r7q",
+    "contentRoot": "0xaa4bfc2e1cadf0bc75f40a12d12595958edec82001e1886edadd17a0997693f1",
+    "canonical_bytes": 3178,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

@@ -1,0 +1,64 @@
+# sAGI
+
+> sAGI is a self-modifying AGI engine. It takes an input and shows a response, and it can rewrite its own body/
+> code, while a protected kernel/ keeps those two invariants. A `.persona` is who the engine speaks as: Savante is
+> one of 17. Answers can come from verified local models (sAGIML: Hugging Face pins, served by bankML with a
+> receipt per answer), from Ollama, or from cloud providers. Releases are gated by a Savante verdict. Licence:
+> BANKON on the server side, including blockchain code; GPL-3.0-only for key handling.
+
+Paths are relative to the repository root (github.com/AgenticPlace/sAGI-public). Version: see `VERSION`.
+Run: `./install.sh && .venv/bin/python run.py` → http://localhost:8081.
+
+Rules an agent working in this repository must keep:
+- Self-edits touch only `.py` files in `body/`; `kernel/` is protected.
+- Never hand-edit `.claude/skills/sagi/`, `.claude/agents/` or `savante/page/`: they are byte-identical canon
+  copies.
+- Copied personas are byte-for-byte; a changed persona is a new THOT generation, and published manifests are
+  never rewritten.
+- Never commit `.env`, keys or model files. Never put secrets on Arweave or public IPFS (permanent and public).
+- Releases add 0.0.1 per release, each digit rolling over at 10. Each one needs a Savante verdict (APPROVE, or
+  APPROVE_WITH_CONDITIONS with every condition met) and becomes a GitHub release.
+- sAGI never signs or sends a chain transaction; minting is the operator's DEFER.
+
+## Start
+
+- [docs/start.md](docs/start.md): the first fifteen minutes, step by step, with screenshots
+- [docs/install.md](docs/install.md): install, and the three paths (local models, Ollama, cloud), options, troubleshooting
+- [USAGE.md](USAGE.md): day-to-day use: asking, self-edits, personas, recovery, storage, THOT
+
+## Engine
+
+- [TECHNICAL.md](TECHNICAL.md): module by module: invariant, selfcoder pipeline, governor, gitmind, configuration
+- [docs/architecture.md](docs/architecture.md): kernel/body split and request flow
+- [sAGI.prompt](sAGI.prompt): the protected default system prompt
+- [docs/gitmind.md](docs/gitmind.md): state0, the ledger, bundles, recovery
+- [docs/index.md](docs/index.md): every file, with findings F1–F14
+
+## Models
+
+- [docs/sagiml.md](docs/sagiml.md): sAGIML: the catalogue (Bonsai 8B/ternary/4B/1.7B, Qwen2.5-Coder, mindx-gen39 optional), fetch/verify/serve, what it refuses
+- [sagiml/catalog.json](sagiml/catalog.json): the pins (Hugging Face revision, LFS sha256, size, licence)
+- [docs/local-engine.md](docs/local-engine.md): any OpenAI-compatible local engine (bankML, mistral.rs)
+
+## Personas and THOT
+
+- [docs/personas.md](docs/personas.md): engine vs persona, prompt order, engine requirements (before/after/SELF_EDIT), THOT with or without an iNFT
+- [personas/README.md](personas/README.md): the 17 personas, their sources and licences; SunTsu; drAIML
+- [personas/registry.json](personas/registry.json): the registry (sagi.persona_registry/1)
+- [docs/thot.md](docs/thot.md): sagi.thot_manifest/1: verify, identify, bind, store, inft-plan
+
+## Release and governance
+
+- [DEPLOYMENT.md](DEPLOYMENT.md): the when-ready release gates
+- [ROADMAP.md](ROADMAP.md): steps, v1.0.0 and the road to v2.0.0 (no dates)
+- [CHANGELOG.md](CHANGELOG.md): what each release changed, with its Savante conditions
+- [LICENSING.md](LICENSING.md): BANKON vs GPL-3.0-only, and why
+- [.claude/agents/savante.md](.claude/agents/savante.md): the review charter (canon; read-only)
+
+## Optional
+
+- [docs/storage.md](docs/storage.md): Arweave, Filecoin via Lighthouse, Pinata, NFT.Storage (all opt-in)
+- [docs/nvidia.md](docs/nvidia.md): NVIDIA detection and vendored cuTile Rust
+- [docs/reviews/cryptoAGI-sagi.md](docs/reviews/cryptoAGI-sagi.md): review of the sAGI engine spec repository
+- [docs/reviews/drAIML-ui.md](docs/reviews/drAIML-ui.md): drAIML's interface and what sAGI takes from it
+- [docs/REPOS.md](docs/REPOS.md): the repository map

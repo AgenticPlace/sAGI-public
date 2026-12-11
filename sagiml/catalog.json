@@ -1,0 +1,205 @@
+{
+  "format": "sagiml.catalog/1",
+  "$comment": "sAGIML: the models sAGI runs locally, from Hugging Face, verified the way browseML and bankML verify them. sha256 and bytes are Hugging Face's LFS values at `revision` (re-read before every download; all three must still agree). Licences: OSI only. carrier: grades from cryptoAGI/sagi engine/CARRIER_TEST.md; no model here passed review duty, so none is offered for the `review` role.",
+  "checked": "2026-12-11",
+  "models": [
+    {
+      "id": "bonsai-8b",
+      "title": "Bonsai-8B · 1-bit (Q1_0)",
+      "roles": [
+        "chat"
+      ],
+      "default_for": "chat",
+      "engine": "native",
+      "quant": "Q1_0",
+      "arch": "qwen3",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "PYTHAI/Bonsai-8B-gguf-fork",
+          "file": "Bonsai-8B-Q1_0.gguf",
+          "revision": "87c4ff9b04e32b7bc71d66d62a803f3e3aa002b4",
+          "url": "https://huggingface.co/PYTHAI/Bonsai-8B-gguf-fork/resolve/87c4ff9b04e32b7bc71d66d62a803f3e3aa002b4/Bonsai-8B-Q1_0.gguf"
+        }
+      ],
+      "note": "sAGI's default local voice: an 8B Qwen3 in 1.16 GB, bit-exact in bankML (bankML catalogue default)",
+      "file": "Bonsai-8B-Q1_0.gguf",
+      "bytes": 1158654496,
+      "sha256": "284a335aa3fb2ced3b1b01fcb40b08aa783e3b70832767f0dd2e3fdfa134bd54",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "ternary-bonsai-8b",
+      "title": "Ternary-Bonsai-8B · ternary (Q2_0_g64)",
+      "roles": [
+        "chat"
+      ],
+      "engine": "native",
+      "quant": "Q2_0_g64",
+      "arch": "qwen3",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "PYTHAI/Ternary-Bonsai-8B-gguf-fork",
+          "file": "Ternary-Bonsai-8B-Q2_0_g64.gguf",
+          "revision": "2445960052d465ace262a43b5f5fef52a0c1e1ef",
+          "url": "https://huggingface.co/PYTHAI/Ternary-Bonsai-8B-gguf-fork/resolve/2445960052d465ace262a43b5f5fef52a0c1e1ef/Ternary-Bonsai-8B-Q2_0_g64.gguf"
+        }
+      ],
+      "note": "the better answers of the two 8B Bonsai; bankML's ternary products are its fastest kernels",
+      "file": "Ternary-Bonsai-8B-Q2_0_g64.gguf",
+      "bytes": 2310125920,
+      "sha256": "e17b298d84ee78797916ae5c2ecc8211469cc65cccfe3080cd9a9bb503fbc55e",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "bonsai-4b",
+      "title": "Bonsai-4B · 1-bit (Q1_0)",
+      "roles": [
+        "chat"
+      ],
+      "engine": "native",
+      "quant": "Q1_0",
+      "arch": "qwen3",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "prism-ml/Bonsai-4B-gguf",
+          "file": "Bonsai-4B-Q1_0.gguf",
+          "revision": "78f2c2bacd0904ffaba24b4873ed975e5818354a",
+          "url": "https://huggingface.co/prism-ml/Bonsai-4B-gguf/resolve/78f2c2bacd0904ffaba24b4873ed975e5818354a/Bonsai-4B-Q1_0.gguf"
+        }
+      ],
+      "note": "small and quick",
+      "file": "Bonsai-4B-Q1_0.gguf",
+      "bytes": 572270624,
+      "sha256": "4524b3f997f0f06444e568d1f26e2efd69effa3218c7ad3047432fb171e42168",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "bonsai-1.7b",
+      "title": "Bonsai-1.7B · 1-bit (Q1_0)",
+      "roles": [
+        "chat"
+      ],
+      "default_for": "small",
+      "engine": "native",
+      "quant": "Q1_0",
+      "arch": "qwen3",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "prism-ml/Bonsai-1.7B-gguf",
+          "file": "Bonsai-1.7B-Q1_0.gguf",
+          "revision": "210a9e99f79cb184909d49595906526eb2b3dd9a",
+          "url": "https://huggingface.co/prism-ml/Bonsai-1.7B-gguf/resolve/210a9e99f79cb184909d49595906526eb2b3dd9a/Bonsai-1.7B-Q1_0.gguf"
+        },
+        {
+          "kind": "browseml",
+          "repo": "browseML/models",
+          "file": "bonsai-1.7b-q1_0/Bonsai-1.7B-Q1_0.gguf",
+          "revision": "95747a39b6373f44cc4ddbc155b61d5c674334a4",
+          "url": "https://media.githubusercontent.com/media/browseML/models/95747a39b6373f44cc4ddbc155b61d5c674334a4/bonsai-1.7b-q1_0/Bonsai-1.7B-Q1_0.gguf",
+          "licence_file": "bonsai-1.7b-q1_0/LICENSE",
+          "licence_sha256": "69849221bfb90053de2134ef5e6d540287b4b98062326492f1f96f5da685524b"
+        }
+      ],
+      "note": "browseML's verified model: the same file the browser runs, from Hugging Face or browseML/models (the same pin decides)",
+      "file": "Bonsai-1.7B-Q1_0.gguf",
+      "bytes": 248302272,
+      "sha256": "3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "title": "Qwen2.5-Coder-1.5B-Instruct · Q4_K_M · coder",
+      "roles": [
+        "coder"
+      ],
+      "default_for": "coder",
+      "engine": "llama-server",
+      "quant": "Q4_K_M",
+      "arch": "qwen2",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+          "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+          "revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/f86cb2c1fa58255f8052cc32aeede1b7482d4361/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+        }
+      ],
+      "note": "the selfcoder's local coder on a small machine (bankML catalogue's coder default); served behind bankML's pin and receipts via llama-server",
+      "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+      "bytes": 1117320768,
+      "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "qwen2.5-coder-7b",
+      "title": "Qwen2.5-Coder-7B-Instruct · Q4_K_M · coder",
+      "roles": [
+        "coder"
+      ],
+      "engine": "llama-server",
+      "quant": "Q4_K_M",
+      "arch": "qwen2",
+      "sources": [
+        {
+          "kind": "hf",
+          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+          "file": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+          "revision": "13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+          "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf"
+        }
+      ],
+      "note": "the stronger coder; about 5 GB of disk and memory",
+      "file": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+      "bytes": 4683073536,
+      "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+      "licence": "apache-2.0"
+    },
+    {
+      "id": "mindx-gen39",
+      "title": "mindx-gen39 · F16 (mindX's own generation 39) · optional",
+      "roles": [
+        "chat"
+      ],
+      "optional": true,
+      "engine": "native",
+      "quant": "F16",
+      "arch": "llama",
+      "file": "mindx-gen39-F16.gguf",
+      "bytes": 270885600,
+      "sha256": "6b64c748d96ad26fd72402299bd27b2ae82f489bd0469498dd18eb6054058266",
+      "licence": "apache-2.0",
+      "sources": [
+        {
+          "kind": "convert",
+          "repo": "PYTHAI/mindXascension",
+          "repo_type": "dataset",
+          "revision": "4bd31b9db75e3c4c0159af631edc27b1e142ff11",
+          "dir": "weights/gen39/ollama_push/merged",
+          "dir_name": "mindx-gen39",
+          "files": {
+            "model.safetensors": {
+              "bytes": 269060552,
+              "sha256": "19b62829de298cc06925947976b33d34f9ffb24f5d0e05f349feabae4d83357c"
+            },
+            "config.json": {},
+            "generation_config.json": {},
+            "tokenizer.json": {},
+            "tokenizer_config.json": {},
+            "chat_template.jinja": {}
+          },
+          "tool": "bankml convert DIR -o mindx-gen39-F16.gguf (byte-identical to llama.cpp b11192 convert_hf_to_gguf.py --outtype f16); the result must hash to the pin"
+        }
+      ],
+      "note": "mindX's lineage model (SmolLM2-135M + its LoRA, merged by mindXtrain): tiny and characterful, not a general assistant. Optional: chosen only by name"
+    }
+  ],
+  "carrier": {
+    "bonsai-8b": "REJECT for review duty (2026-09-26)",
+    "ternary-bonsai-8b": "REJECT for review duty (2026-11-25)"
+  }
+}

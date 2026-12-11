@@ -1,0 +1,4 @@
+# optional: the Savante-on-Bonsai test scripts in savante/
+# (the local runtime itself is llama.cpp b11192 + GGUF models; see docs/savante-bonsai.md)
+# menu_test.py needs Python >= 3.12 (backslashes inside f-string expressions); the core runtime needs >= 3.10
+gradio_client>=1.0

@@ -1,0 +1,27 @@
+# secrets & runtime storage
+.env
+memory/
+/mindx/
+data/iterations/
+data/backups/
+__pycache__/
+*.pyc
+*.bak
+*.bak.*
+
+# runtime state (journal, iterations, backups)
+data/
+
+# gitmind ledger + bundles (runtime memory; survives resets)
+.gitmind/
+
+# python env
+.venv/
+
+# Savante/Bonsai local runtime: models, llama.cpp binaries, logs (fetch per docs/savante-bonsai.md)
+savante/bonsai/
+*.gguf
+*.sha256ok
+llama-*/
+*.tar.gz
+logs/

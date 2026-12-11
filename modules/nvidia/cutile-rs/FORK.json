@@ -1,0 +1,14 @@
+{
+  "fork": "minaiml/cutile-rs",
+  "source": "NVlabs/cutile-rs",
+  "source_url": "https://github.com/NVlabs/cutile-rs",
+  "commit": "e04245bdcf1f5bfc602a2078168eff90ee40bebb",
+  "branch": "main",
+  "fetched": "2026-09-18",
+  "upstream_license": "Apache-2.0",
+  "upstream_license_name": "Apache License 2.0",
+  "role": "Rust GPU kernels — the Tile track: safe tile-based kernel DSL, stable Rust 1.89 + CUDA 13.3, on crates.io",
+  "note": "Forked at the commit below with its licence intact. Upstream is the source of truth; this fork is a pinned reference for the minaiml delivery catalogue.",
+  "estate_license": "not applicable — no estate code added to this fork",
+  "policy": "https://github.com/minaiml"
+}

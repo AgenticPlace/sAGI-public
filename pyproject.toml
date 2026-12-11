@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sagi"
+dynamic = ["version"]
+description = "sAGI — a self-modifying AGI: a protected kernel, a mutable body, gitmind rollback, and the easyAGI frontend"
+readme = "README.md"
+license = "LicenseRef-BANKON AND GPL-3.0-only"   # BANKON (server side); GPL-3.0-only for key handling, see LICENSING.md
+license-files = ["LICENSE", "LICENSE-GPL-3.0"]
+authors = [{ name = "Professor Codephreak / PYTHAI" }]
+requires-python = ">=3.10"
+keywords = ["AGI", "self-modifying", "agent", "nicegui", "gitmind", "PYTHAI", "savante"]
+dependencies = [
+    "nicegui>=1.4.29,<2",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+    "aiohttp>=3.9",
+    "ezagi @ git+https://github.com/easyGLM/ezAGI.git@2293c0bd0eff012a6698b2b5c73623a2262a32f4",
+    "gitmind @ git+https://github.com/Professor-Codephreak/gitmind.git@c4b379ce0fe688a588e22e92ba20a1ad65d59f0c",
+]
+
+[project.optional-dependencies]
+savante = ["gradio_client>=1.0"]
+
+[project.urls]
+Repository = "https://github.com/AgenticPlace/sAGI-public"
+"Hugging Face" = "https://huggingface.co/PYTHAI"
+
+# sAGI runs from its checkout (it commits its own body/ edits and reads VERSION, body/prompts/ from the
+# repo root), so this file declares metadata + dependencies; building a wheel is not a supported install.
+[tool.setuptools]
+packages = ["kernel", "kernel.util", "body", "modules", "modules.nvidia", "thirdparty", "thirdparty.storage", "thot", "personas",
+            "personas.bankml", "personas.boardroom", "personas.browseml", "personas.jaimla", "personas.luvai",
+            "personas.mindx", "personas.savante", "personas.suntsu", "personas.draiml", "sagiml"]
+
+[tool.setuptools.package-data]
+sagiml = ["catalog.json"]
+personas = ["registry.json", "README.md", "*/*.persona", "*/*.json", "*/*.agent", "*/*.prompt", "*/*.model",
+            "*/*.tool", "*/*.faice", "*/*.voaice", "*/*.agency", "*/*.attribute", "*/*.aiml", "*/*.verse.xml",
+            "*/LICENSE", "*/.claude/skills/sagi/SKILL.md", "*/*.txt"]
+
+[tool.setuptools.dynamic]
+version = { file = "VERSION" }

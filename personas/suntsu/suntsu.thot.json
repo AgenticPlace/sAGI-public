@@ -1,0 +1,137 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.suntsu",
+    "officer": "SunTsu",
+    "generation": 1,
+    "parent": null,
+    "parent_reason": "genesis: the first manifest of suntsu in sAGI's persona set; source authored in AgenticPlace/sAGI from cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (ceo.persona, ceo.agent, tools/warchest/suntsu.agent, AgenticPlace/agents/suntsu/persona.json, daio/governance/dojo.py); the daio AgenticPlace/SunTsu.persona there is empty"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "SunTsu.persona",
+      "bytes": 9707,
+      "sha256": "0e6b1bc4bfb6324bfc6e124ec0dda42ee61d5a423b8a76f97ab36d64ffb78a91",
+      "cid": "bafkreiaonmn4jp5wgjf7y3qsj3an3jbo4yovuqr3rj3ps6vtnvsp7n4kse",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [],
+  "bundle_root": {
+    "value": "0xddfd8529645e51948bcb4f8991ed06402deb335ad780c75c34666cb53b3fdf95",
+    "hash": "keccak256",
+    "preimage_bytes": 73,
+    "order": [
+      "persona"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 1,
+    "root": "0x67a60c5e60e055ff0ea4826eead4fe3d1a1ea80dd821d37e3534c84322cddc79",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@5f9a065f78841d0b34e7f3cd81581ada0e1e47d0",
+      "locator_holds": [
+        "persona"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+  "identity": {
+    "thot": "thot:0348e9f16824971b9ed67123ba2e84b4fcea83731f0c427dec1cd8a2b72e0a4a",
+    "cid": "bafkreiadjdu7c2bes4nz5vtreo5c5bfu7tvig4y7brbh33a43crlolqkji",
+    "name": "thot-bafkreiadjdu7c2bes4nz5vtreo5c5bfu7tvig4y7brbh33a43crlolqkji",
+    "contentRoot": "0x3d05a55f0651fef15071873ff925658f6fe893e5eb10437c47a7675939a0f590",
+    "canonical_bytes": 3359,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

@@ -1,0 +1,3 @@
+# Optional: signing for the Arweave storage adapter (thirdparty/storage/arweave.py).
+# Lighthouse, Pinata and NFT.Storage need nothing beyond the standard library.
+cryptography>=41

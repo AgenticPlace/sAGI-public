@@ -1,0 +1,156 @@
+{
+  "$comment": "DERIVED OUTPUT — regenerable, never hand-edited. Contains no digest of itself.",
+  "schema": "sagi.thot_manifest/1",
+  "algorithms": {
+    "facet_digest": "sha256",
+    "cid": "cidv1-raw-sha2-256-base32",
+    "bundle_root": "keccak256",
+    "merkle_leaf": "keccak256",
+    "merkle_pad": "keccak256",
+    "identity_thot": "sha256",
+    "identity_content_root": "keccak256",
+    "canonicalisation": "json.dumps(sort_keys=True, separators=(',',':'), ensure_ascii=False).encode('utf-8')"
+  },
+  "bundle": {
+    "id": "sagi.draiml",
+    "officer": "drAIML",
+    "generation": 2,
+    "parent": "bafkreiaquuxusrt43kqdcwqlv6dwtos3pkbyoopktg7x373toprdvg2r7q",
+    "parent_reason": "generation 2: the Hippocratic review, compact prompt and Socratic hooks now run in the engine, so the persona's engine_requirements changed; engine.py is bound as x-sagi.engine so the safety-bearing code is part of drAIML's identity"
+  },
+  "facets": [
+    {
+      "facet": "persona",
+      "path": "drAIML.persona",
+      "bytes": 4933,
+      "sha256": "da6c38168cd6044dc5c032b7beb51c136a53ad1be38dd4ff8c9d45e9bb99abe4",
+      "cid": "bafkreig2nq4bndgwarg4lqbsw67lkhatnjj22g7drxkp7de5ixu3xgnl4q",
+      "state": "present",
+      "custom": false,
+      "added_in": 1,
+      "at_locator": true
+    },
+    {
+      "facet": "x-sagi.engine",
+      "path": "engine.py",
+      "bytes": 20611,
+      "sha256": "ace4d80e946ab7a4c23e6f44fc16382a9d2b28ce3e46bbd136be81a76816a5cb",
+      "cid": "bafkreifm4tma5fdkw6smeptpit6bmobktuvsrtr6i255cnv6qgtwqfvfzm",
+      "state": "present",
+      "custom": true,
+      "added_in": 2,
+      "at_locator": true
+    }
+  ],
+  "absent": [
+    {
+      "facet": "agent",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "model",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "prompt",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "tool",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "skill",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "voaice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "faice",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "attribute",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "verse.xml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "aiml",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "reputation",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    },
+    {
+      "facet": "agency",
+      "state": "absent",
+      "reason": "not authored for this persona; it ships as a .persona only"
+    }
+  ],
+  "custom": [
+    {
+      "facet": "x-sagi.engine",
+      "path": "engine.py",
+      "description": "the persona's engine requirements, run by sAGI (personas/<name>/engine.py: before/after/SELF_EDIT)"
+    }
+  ],
+  "bundle_root": {
+    "value": "0x0a2548c60d418da4f1e1b6a4254fb42da70212b0742743f85f503389b6f30458",
+    "hash": "keccak256",
+    "preimage_bytes": 152,
+    "order": [
+      "persona",
+      "x-sagi.engine"
+    ],
+    "construction": "concat over present facets — core in registry order, then custom by name — of (facet_utf8 + 0x1f + sha256_hex_ascii + 0x1e)"
+  },
+  "merkle": {
+    "leaves": 64,
+    "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
+    "padding": "keccak256(b'')",
+    "populated": 2,
+    "root": "0x3452fa4969a83ffd7f0ac674fb31d36365e3a8ed8025abbd21a1ca8ed1ec998c",
+    "ternary_head": "persona",
+    "ternary_head_index": 0
+  },
+  "rung": {
+    "value": "referenced",
+    "evidence": {
+      "locator": "github.com/AgenticPlace/sAGI@92c8014a2830503631c8034f347a263223f7497a",
+      "locator_holds": [
+        "persona",
+        "x-sagi.engine"
+      ],
+      "locator_lacks": [],
+      "commitTx": null,
+      "dataTx": null,
+      "attestation": null
+    }
+  },
+  "license": "MIT (drAIML 2.0, (c) PYTHAI)",
+  "identity": {
+    "thot": "thot:9d14531364c1148f140979751f61590c2e3652a9955fd88b3bf400330f30c106",
+    "cid": "bafkreie5crjrgzgbcshriclzoupwcwimfy3ffkmvl7miwo7uaazq6mgbay",
+    "name": "thot-bafkreie5crjrgzgbcshriclzoupwcwimfy3ffkmvl7miwo7uaazq6mgbay",
+    "contentRoot": "0x14dbbe2ade73532f3d231a7075812d907ae8a9561c58b5113829dd55ef23885c",
+    "canonical_bytes": 3694,
+    "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
+  }
+}

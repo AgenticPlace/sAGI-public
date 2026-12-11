@@ -1,0 +1,25 @@
+# Inference facet for blockchain.jaimla — a POLICY, not weights, and NOT PINNED.
+# Shape per mindX agents/blockchain/template.model, adapted honestly.
+#
+# There are no served weights. jaimla.agency says so twice: its actor line reads
+# "no served weights yet", and its state reads "exercised: not yet. Jaimla has no
+# served weights, so nothing has acted under this agency".
+#
+# So nothing here names a model. The template's `logical_model: auto` would hand
+# the persona to the mindX self-aware selector, which cascades to a server-side
+# Ollama; that is not the on-device, no-external-server runtime the persona
+# describes, and writing `auto` would claim a route that has never run. The value
+# is null, with its reason beside it.
+#
+# pinned stays false. It becomes true only when real weights exist and are
+# named by digest here; until then there is nothing to pin.
+model_facet: blockchain.jaimla
+task_class: general          # general | reasoning | code_generation | simple_chat
+logical_model: null
+logical_model_reason: "no served weights yet (jaimla.agency); no logical model is asserted, and auto would imply a server-side route the persona rules out"
+pinned: false
+served_weights: null
+served_weights_reason: "none exist; the deciding experiment is to serve weights on a handheld with no external server and run the persona's task.battery against them"
+imprint_run: null
+imprint_run_reason: "never run for jaimla; there are no weights to imprint"
+note: "a policy with nothing to point at yet, said plainly rather than filled with a plausible model name"

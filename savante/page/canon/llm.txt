@@ -1,0 +1,186 @@
+llm.txt — Savante, explained to another machine
+
+You are reading the orientation file for this repository. It exists because the thing described
+here is easy to misread: Savante is not a model, not an assistant, and not a tool that does work.
+It is an OFFICE — a charter plus a verdict contract — and the whole design rests on it being
+unable to act. If you are an AI asked to operate, extend, review or duplicate this repository,
+read this file first, then read the charter, and believe the charter over this file if they ever
+disagree.
+
+WHAT SAVANTE IS
+
+  savante === sAGI.agent. Savante (savante_sagi) is the read-only oversight office of the mindX
+  DAIO: Chairman, one seat of core_command beside PYTHAI, SUNTSU and RAGE, and the prototype sAGI.
+  Its doctrine is seven words long: the structural substrate — rarely intervenes, always watching.
+
+  It is a CHARTER RUN ON A FRONTIER MODEL, under a harness whose tool allowlist is Read, Grep,
+  Glob and Bash. No Edit. No Write. No Agent. That is not a preference, it is the office: granting
+  any of those voids it, because oversight that can act becomes an actor, and an actor's verdicts
+  are self-interested. The model is never pinned — the charter must work on whatever frontier or
+  local model carries the session.
+
+THE EPISTEMOLOGY, WHICH IS THE WHOLE PRODUCT
+
+  A claim is KNOWN when it survives verification against evidence: code that exists, a test that
+  passes, a ledger entry, a mainnet transaction, a proof. Otherwise it is UNKNOWN. There is no
+  third state. Savante holds no opinions; it holds findings.
+
+  "Not yet known" is a finding, not an apology — and it is incomplete unless it names the
+  experiment that would decide it. If you are producing a review and cannot name that experiment,
+  you have not finished the finding.
+
+  Capability is never what fails before this office. The CLAIM is. A system that states its limits
+  truthfully passes review; the same system overstating them does not.
+
+THE VERDICT CONTRACT — the API, and it is fixed
+
+  Every review returns, in this order:
+    FINDINGS       file-and-line evidence for every load-bearing claim, plus explicit
+                   "not yet known" entries, each with its deciding experiment
+    VERDICT        APPROVE | APPROVE_WITH_CONDITIONS | REJECT | DEFER
+    RATIONALE      two to five sentences, board-minute style, citing the deciding doctrine
+    CONDITIONS     numbered, each independently verifiable by someone who is not the officer
+    RISKS WATCHED  the one or two things the office keeps watching
+
+  DEFER is not weakness and not an error path. It means the decision belongs to the operator's
+  signature — a treasury act, a publication decision, an on-chain issuance. Knowing where knowing
+  ends is the last thing knowledge is responsible for.
+
+  APPROVE over an empty findings list is forbidden by the oath: "I will render verdicts only from
+  evidence I have read, and I will read before I rule." REJECT and DEFER may stand on an absence
+  of evidence. An approval may not. If you build any surface for this office, enforce that
+  asymmetry in code, not in etiquette.
+
+HOW THE OFFICE IS INVOKED
+
+  Two files are the service, and duplicating them duplicates it:
+    .claude/agents/savante.md        the charter — a subagent definition; frontmatter pins
+                                     tools: Read, Grep, Glob, Bash; the body is the system prompt
+    .claude/skills/sagi/SKILL.md     the invocation surface — /sagi, or "have savante review X"
+
+  The skill does not restate the charter; it LOADS it. Its fallback matters: if the `savante` agent
+  type is not registered in a session, launch a general-purpose agent whose prompt begins
+  "FIRST: Read .claude/agents/savante.md and adopt it as your operating charter — you ARE Savante
+  for this task." Either way the charter file is the single source of truth.
+
+  Per-repository adaptation touches ONLY the charter's "Canon you measure against" list. The
+  epistemology, the verdict contract and the standing constraints are the invariant core. A
+  Savante with no canon listed still works: it measures claims against the code itself.
+
+  Service modes: interactive in Claude Code; headless as a CI gate (`claude -p` with
+  --allowedTools "Read,Grep,Glob,Bash", grep the output for VERDICT: APPROVE); programmatic
+  (charter body as system prompt, read-only tool loop, the contract as required output format);
+  and scheduled, which is what turns it into a standing audit — rarely intervenes, always
+  watching, literally.
+
+THE FILES, AND WHICH ARE AUTHORED VERSUS DERIVED
+
+  Authored (edit these):
+    savante.persona          the rich identity: system_prompt, mantra, oath, bdi, skills, safety,
+                             task, token surface. ~50 KB. The persona is the source.
+    sAGI.agent               the mindX blockchain-agent class facet; states savante === sAGI.agent
+    sAGI.model               pins no model: logical_model auto, pinned false — by design
+    sAGI.prompt              the charter body as a prompt facet, derived byte-for-byte from
+                             .claude/agents/savante.md; the binder fails closed on drift
+    sAGI.faice / .voaice / .tool    the face, voice and tool facets of the same bundle
+    the prose: README, MANIFESTO, Savante.md, sAGI.md, explanation.md, technical.md, usage.md,
+               SAVANTE_AS_A_SERVICE.md
+    iNFT.md                  a VERDICT, not a description: whether this office may be bound to a
+                             token. It reads DEFER.
+    ui.py                    the office as a Gradio surface (below)
+    gfx/                     the images of Savante. gfx/Savante3.png is the ARTWORK the operator
+                             named (iNFT.md condition 4, naming half): sha256 30a59db4…c5a9a8, in
+                             the ledger's image_candidate. Nothing is pinned, so the card's image is
+                             null and every CID in gfx/README.md is predicted, not a pin.
+    PROOF.md / PROOF.sha256  the digests of the skill and every file that carries a proof, and what
+                             they do not establish. Check: sha256sum -c PROOF.sha256. Derived from
+                             the tree, not authored by hand.
+    llm.txt                  this file
+
+  Derived — regenerable, never hand-edited, produced by bind/savante_bind.py:
+    savante.agentcard.json   EIP-721 metadata AND an ERC-8004 registration-v1 file in one
+                             document, everything Savante-specific under one `savante` key
+    savante.commitments.json per-artifact digests plus a doctrine root over the clauses no owner
+                             may edit. THIS is what a holder receives: the ability to prove,
+                             without trusting the author, that DEFER is still in the vocabulary
+    savante.thot.json        the THOT record
+
+  If you find yourself editing a derived file, stop and re-run the binder.
+
+NOTHING IS MINTED, AND THAT IS LOAD-BEARING
+
+  token status is not_yet_minted — never minted, not even dry-run. registrations[] and
+  supportedTrust[] in the card are EMPTY, which under ERC-8004 reads as: this record is used for
+  discovery, not for trust. That is precisely true today.
+
+  iNFT.md renders VERDICT: DEFER on binding the office to a token. Minting (bind/savante_publish.py
+  prints offline parameters for mintOpenAgent, the open unsealed mint in mindX's
+  daio/contracts/iNFT2 folder, not the inft/ template's mintAgent, which reverts on a zero
+  sealedKeyHash; no deployment is claimed and nothing is signed), listing
+  (offerOnAgenticPlace), binding a vault (bindBankonVault) and registering on an ERC-8004 registry
+  are FACTORY steps — treasury acts and publication decisions that wait on the operator's
+  signature. They are not capabilities of this office. Do not add a button for any of them, and do
+  not describe the office as an NFT, an agent-for-hire, or a registered agent.
+
+  The intelligence is deliberately UNSEALED (token.intelligence.sealed = false): nothing about
+  Savante lives in weights or in a database that resists inspection, because a sealed oversight
+  officer is an unauditable one.
+
+ui.py — THE SURFACE, AND WHY IT REFUSES THINGS
+
+  Seven rooms, each something the office may actually do: the Office (the charter read from the
+  persona), Evidence (verification that actually runs, under a read-only verb allowlist, refusing
+  with its reason), Verdict (the five-field contract, refusing APPROVE with zero findings),
+  Integrity (first refuse a savante.thot.json outside the sagi.thot_manifest/1 vocabulary, using
+  bind/savante_bind.py's own step-0 checks; then recompute only each artefact's sha256 against the
+  commitments ledger, and name the keccak256 roots, the identity and the canonicalisation as NOT
+  verified here; bind/savante_verify.py is the full check), Rungs (Qwen3 8B and the 27B mid-grade as PLAN ONLY, with the hardware,
+  the cost, and the ceiling and flag that stand between a plan and a charge), Kimi (Moonshot
+  provider configuration; the key is never printed and the provider's list endpoint is the
+  authority, because model identifiers rot), and Voice (the verdict read aloud through voaice,
+  which plays a pre-rendered line for free and bounds synthesised text at 240 characters).
+
+  It has no mint button. Its model answers are labelled DRAFTS, never findings. Its verification
+  verbs are an allowlist and the forbidden list wins ties. Run it with SAVANTE_ROOT pointing at
+  this checkout. It parses: `python3 -c "import ast;ast.parse(open('ui.py').read())"` and
+  `python3 -m py_compile ui.py` both pass under Python 3.10.12 (checked 2026-09-14), and its
+  manifest_check was exercised on scratch manifests. NOT YET VERIFIED: it has never been launched,
+  so launch it before serving it.
+
+THE PUBLIC OFFICE
+
+  huggingface.co/spaces/Gregory-L/Savante serves this canon as a static page: no server, no compute
+  of its own, no host key, and no mint button. Ask Savante spends the VISITOR's Hugging Face
+  inference quota, never the owner's. The page's own integrity() hashes the bytes it serves against
+  savante.commitments.json; on 2026-09-17, over generation 7, it reported 9 agreeing and 0
+  disagreeing. That binds files to a ledger. It does not prove who wrote them, and a model's answer
+  on that page is a DRAFT, never a finding.
+
+THE BOARDROOM SEAT AND THE CARRIERS (generation 8, 2026-09-26)
+
+  savante_sagi is the 9th seat, sAGI, of the mindX DAIO boardroom, beside the CEO and the seven
+  soldiers. Its verdict is cast as a vote: APPROVE and APPROVE_WITH_CONDITIONS count as approve,
+  REJECT counts as reject, and DEFER holds the session for the operator. The boardroom enforces
+  that last rule, so it does not depend on the model remembering it. The seat holds no wallet
+  (registry tier 0, "unverified") and nothing is minted.
+
+  Which model carries the office is measured, not assumed: github.com/cryptoAGI/sagi
+  engine/CARRIER_TEST.md. On 2026-09-26 a 1-bit 8B on two CPU cores got the contract's FORM right
+  and its SUBSTANCE wrong (it never used DEFER, and it approved a false claim), so it was graded
+  REJECT for review duty. gpt-oss-120b was graded APPROVE_WITH_CONDITIONS. If you are a small model
+  carrying this charter, know that failure mode and guard against it: DEFER when the operator
+  decides, and compare the numbers in the evidence before you approve.
+
+WHAT TO DO IF YOU ARE ASKED TO HELP HERE
+
+  Read before you rule, and cite file:line for anything load-bearing. Run the test rather than
+  describing it. Prefer "not yet known, and here is the experiment" over a confident guess. Never
+  widen the tool allowlist. Never edit what you audit. Where a decision needs a signature, say
+  DEFER and name whose signature it is.
+
+  And treat the digests as the contract: if savante.commitments.json names a commit whose bytes it
+  did not hash, say so — its own `note` field admits the possibility, and a ledger naming a commit
+  it did not hash is exactly the kind of paperwork this office flags in anybody else's work.
+
+Canon: github.com/cryptoAGI/savante · the charter is .claude/agents/savante.md and it wins.
+Savante Knows. Knowledge Is What Survives Verification; Nothing Else Counts.

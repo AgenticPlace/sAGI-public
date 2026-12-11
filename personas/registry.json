@@ -1,0 +1,204 @@
+{
+  "$comment": "sAGI's persona registry. sAGI is the engine; each entry is a .persona it can carry. Files are copied unmodified from the source commit named here (suntsu is authored here). `thot` says where the THOT manifest comes from: `published` (the bundle's own repository), `sagi` (bound by sAGI over the copy in this repository, python -m thot), or null.",
+  "format": "sagi.persona_registry/1",
+  "personas": [
+    {
+      "name": "savante",
+      "dir": "savante",
+      "persona": "savante.persona",
+      "kind": "officer: read-only review (the reference sAGI officer)",
+      "source": "github.com/cryptoAGI/savante@b64f3149282340f9debe42d0117d01e53305a879",
+      "license": "MIT",
+      "visibility": "public",
+      "thot": "published",
+      "manifest": "savante.thot.json"
+    },
+    {
+      "name": "jaimla",
+      "dir": "jaimla",
+      "persona": "jaimla.persona",
+      "kind": "the machine-learning agent, generation 1 of the facet-bundle lineage",
+      "source": "github.com/cryptoAGI/jaimla@8b57ccf0e37157284a6ba69e308d6f0a71272333",
+      "license": "MIT",
+      "visibility": "public",
+      "thot": "published",
+      "manifest": "jaimla.thot.json"
+    },
+    {
+      "name": "luvai",
+      "dir": "luvai",
+      "persona": "luvai.persona",
+      "kind": "LUV AI, the translator from emotonomics into LUV and SCIEN·TIFIC",
+      "source": "github.com/cryptoAGI/luvai@0c1eef7be4d92876e24d7f2e4e66a19c74200b3f",
+      "license": "MIT",
+      "visibility": "public",
+      "thot": "published",
+      "manifest": "luvai.thot.json"
+    },
+    {
+      "name": "draiml",
+      "dir": "draiml",
+      "persona": "drAIML.persona",
+      "kind": "open healthcare consultation: triage first, compact prompt for small models, Socratic questions, Hippocratic review; run as engine hooks (engine.py)",
+      "source": "huggingface.co/spaces/PYTHAI/drAIML@308911d (prompt_v2.txt; red flags, crisis lines, modes, compact prompt in engine.py; ported/ v1 Hippocratic modules: all unchanged); persona file and hooks authored here",
+      "license": "MIT (drAIML 2.0, (c) PYTHAI)",
+      "visibility": "public",
+      "thot": "sagi",
+      "manifest": "draiml.thot.json",
+      "engine": "personas.draiml.engine",
+      "facets_extra": {
+        "x-sagi.engine": "engine.py"
+      }
+    },
+    {
+      "name": "bankml",
+      "dir": "bankml",
+      "persona": "bankml.persona",
+      "kind": "engine: bankML speaking as itself",
+      "source": "github.com/cryptoAGI/bankml@87e5f8f25d0b664cede2ad9bec2311d3c9446378 (sAGI/personas/bankml.persona)",
+      "license": "MIT OR Apache-2.0",
+      "visibility": "public",
+      "thot": "sagi",
+      "manifest": "bankml.thot.json"
+    },
+    {
+      "name": "mindx",
+      "dir": "mindx",
+      "persona": "mindx.persona",
+      "kind": "mindX, the full identity (BDI, skills, safety, embodiment)",
+      "source": "github.com/cryptoAGI/bankml@87e5f8f25d0b664cede2ad9bec2311d3c9446378 (sAGI/personas/mindx.persona)",
+      "license": "MIT OR Apache-2.0",
+      "visibility": "public",
+      "thot": "sagi",
+      "manifest": "mindx.thot.json"
+    },
+    {
+      "name": "mindx-web",
+      "dir": "mindx-web",
+      "persona": "mindx.persona",
+      "kind": "mindX, system_prompt only (the browser build)",
+      "source": "github.com/cryptoAGI/bankonOSML@c97c54e4e5693b485183cdc84cf91ec8473c7cca (web/mindx.persona)",
+      "license": "MIT OR Apache-2.0",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "mindx-web.thot.json"
+    },
+    {
+      "name": "browseml",
+      "dir": "browseml",
+      "persona": "browseml.persona",
+      "kind": "engine: browseML's FAQ voice",
+      "source": "github.com/cryptoAGI/bankonOSML@c97c54e4e5693b485183cdc84cf91ec8473c7cca (web/browseml.persona)",
+      "license": "MIT OR Apache-2.0",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "browseml.thot.json"
+    },
+    {
+      "name": "suntsu",
+      "dir": "suntsu",
+      "persona": "SunTsu.persona",
+      "kind": "boardroom: the warlord executive of the dictator-mode DAIO; Doctrine Gate in council mode (Boardroom and Dojo)",
+      "source": "authored in AgenticPlace/sAGI from cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (ceo.persona, ceo.agent, tools/warchest/suntsu.agent, AgenticPlace/agents/suntsu/persona.json, daio/governance/dojo.py); the daio AgenticPlace/SunTsu.persona there is empty",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "suntsu.thot.json"
+    },
+    {
+      "name": "ceo",
+      "dir": "boardroom",
+      "persona": "ceo.persona",
+      "kind": "boardroom: executive convener",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/ceo.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "ceo.thot.json"
+    },
+    {
+      "name": "cfo",
+      "dir": "boardroom",
+      "persona": "cfo.persona",
+      "kind": "boardroom soldier: finance",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/cfo.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "cfo.thot.json"
+    },
+    {
+      "name": "ciso",
+      "dir": "boardroom",
+      "persona": "ciso.persona",
+      "kind": "boardroom soldier: security",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/ciso.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "ciso.thot.json"
+    },
+    {
+      "name": "clo",
+      "dir": "boardroom",
+      "persona": "clo.persona",
+      "kind": "boardroom soldier: legal",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/clo.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "clo.thot.json"
+    },
+    {
+      "name": "coo",
+      "dir": "boardroom",
+      "persona": "coo.persona",
+      "kind": "boardroom soldier: operations",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/coo.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "coo.thot.json"
+    },
+    {
+      "name": "cpo",
+      "dir": "boardroom",
+      "persona": "cpo.persona",
+      "kind": "boardroom soldier: product",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/cpo.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "cpo.thot.json"
+    },
+    {
+      "name": "cro",
+      "dir": "boardroom",
+      "persona": "cro.persona",
+      "kind": "boardroom soldier: risk",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/cro.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "cro.thot.json"
+    },
+    {
+      "name": "cto",
+      "dir": "boardroom",
+      "persona": "cto.persona",
+      "kind": "boardroom soldier: technology",
+      "source": "github.com/cryptoAGI/daio@9413f9b959508b09cf3721822e1921cb6b3085a1 (agents/boardroom/cto.persona)",
+      "license": "BANKON License (Modified MIT), (c) Professor Codephreak — All Rights Preserved (LICENSE in this repository)",
+      "visibility": "private source",
+      "thot": "sagi",
+      "manifest": "cto.thot.json"
+    }
+  ],
+  "skipped": [
+    {
+      "source": "github.com/cryptoAGI/daio AgenticPlace/SunTsu.persona",
+      "reason": "empty file (0 bytes); completed here as personas/suntsu/SunTsu.persona"
+    }
+  ],
+  "licence_note": "Personas whose source declared no licence (daio) and SunTsu (authored here) are under the BANKON License, All Rights Preserved, by the owner's decision (2026-12-11). Copied bundles and the bankml and bankonOSML personas keep the licence of their source (MIT OR Apache-2.0)."
+}
