@@ -117,7 +117,7 @@ numbers; see [docs/versioning.md](docs/versioning.md).
 |---|---|---|
 | Space | [PYTHAI/savante](https://huggingface.co/spaces/PYTHAI/savante) | Savante, the read-only office of sAGI (public edition; `savante/page/` is an older local-first build of it) |
 | Space | [PYTHAI/mindX](https://huggingface.co/spaces/PYTHAI/mindX) | mindX, the orchestration system sAGI's self-modification safety pattern comes from |
-| Space | [PYTHAI/bankml](https://huggingface.co/spaces/PYTHAI/bankml) | bankML, the 1-bit / ternary GGUF runtime |
+| Space | [PYTHAI/bankml](https://huggingface.co/spaces/PYTHAI/bankml) | bankML, the 1-bit / ternary GGUF runtime; [its thesis](https://rage.pythai.net/bankml-thesis/): exact first, fast second |
 | Space | [PYTHAI/browseML](https://huggingface.co/spaces/PYTHAI/browseML) | in-browser ML |
 | Model | [PYTHAI/SAVANTE](https://huggingface.co/PYTHAI/SAVANTE) | the Savante model card |
 | Model | [PYTHAI/Bonsai-8B-gguf-fork](https://huggingface.co/PYTHAI/Bonsai-8B-gguf-fork) | `Bonsai-8B-Q1_0.gguf`, the 1-bit model Savante runs on |

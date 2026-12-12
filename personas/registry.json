@@ -56,7 +56,7 @@
       "dir": "bankml",
       "persona": "bankml.persona",
       "kind": "engine: bankML speaking as itself",
-      "source": "github.com/cryptoAGI/bankml@87e5f8f25d0b664cede2ad9bec2311d3c9446378 (sAGI/personas/bankml.persona)",
+      "source": "github.com/cryptoAGI/bankml@ad0a68ed977997afb2ddb8575c50bc0f2972bd3d (sAGI/personas/bankml.persona)",
       "license": "MIT OR Apache-2.0",
       "visibility": "public",
       "thot": "sagi",

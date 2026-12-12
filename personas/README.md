@@ -17,7 +17,7 @@ manifest comes from. `personas/__init__.py` loads it (`names`, `load`, `prompt_f
 | draiml | open healthcare consultation; its reasoning requirements run in the engine (`engine.py`) | PYTHAI/drAIML Space @308911d (prompt, red flags, modes unchanged); persona file authored here | MIT | bound by sAGI |
 | jaimla | the machine-learning agent | cryptoAGI/jaimla@8b57ccf | MIT | published (generation 1) |
 | luvai | translator: emotonomics → LUV, SCIEN·TIFIC | cryptoAGI/luvai@0c1eef7 | MIT | published (generation 1) |
-| bankml | engine: bankML as itself | cryptoAGI/bankml@87e5f8f | MIT OR Apache-2.0 | bound by sAGI |
+| bankml | engine: bankML as itself; it knows [its thesis](https://rage.pythai.net/bankml-thesis/) | cryptoAGI/bankml@ad0a68e | MIT OR Apache-2.0 | bound by sAGI (generation 2) |
 | mindx | mindX, full identity | cryptoAGI/bankml@87e5f8f | MIT OR Apache-2.0 | bound by sAGI |
 | mindx-web | mindX, browser build (system_prompt only) | cryptoAGI/bankonOSML@c97c54e (private) | MIT OR Apache-2.0 | bound by sAGI |
 | browseml | engine: browseML's FAQ voice | cryptoAGI/bankonOSML@c97c54e (private) | MIT OR Apache-2.0 | bound by sAGI |

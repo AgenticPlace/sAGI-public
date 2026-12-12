@@ -14,17 +14,17 @@
   "bundle": {
     "id": "sagi.bankml",
     "officer": "bankML",
-    "generation": 1,
-    "parent": null,
-    "parent_reason": "genesis: the first manifest of bankml in sAGI's persona set; source github.com/cryptoAGI/bankml@87e5f8f25d0b664cede2ad9bec2311d3c9446378 (sAGI/personas/bankml.persona)"
+    "generation": 2,
+    "parent": "bafkreicmnh4scygdc5etvxpsxcrxjwbsn7uprgxln3orwap57spmidbjya",
+    "parent_reason": "the persona carries one more sourced fact, its thesis at https://rage.pythai.net/bankml-thesis/; source github.com/cryptoAGI/bankml@ad0a68ed977997afb2ddb8575c50bc0f2972bd3d (sAGI/personas/bankml.persona)"
   },
   "facets": [
     {
       "facet": "persona",
       "path": "bankml.persona",
-      "bytes": 10351,
-      "sha256": "ac9369cd7ba02eaa76c53da9aa4321286af02261f1683902806807b9237a1312",
-      "cid": "bafkreifmsnu4265af2vhnrj5vgvegijinlyceyprna4qfadia64sg6qtci",
+      "bytes": 10770,
+      "sha256": "0a0c76c171d16de08d63ed6295ef3da675b09d4b3dbdbe968948708888bbd8df",
+      "cid": "bafkreiakbr3mc4ornxqi2y7nmkk66pngowyj2sz5xw7jnckioceiro6y34",
       "state": "present",
       "custom": false,
       "added_in": 1,
@@ -95,7 +95,7 @@
   ],
   "custom": [],
   "bundle_root": {
-    "value": "0x0d010fda2b97b553f5389f974e74d40c73e18e9777e530c36f5e091032c9a756",
+    "value": "0x7a4692fe761e6c6fc0e09673f144e8a8c4f3532372249a0d025dc6934b2c1199",
     "hash": "keccak256",
     "preimage_bytes": 73,
     "order": [
@@ -108,14 +108,14 @@
     "leaf_rule": "keccak256(facet_utf8 || 0x1f || sha256_hex_ascii), in bundle_root order",
     "padding": "keccak256(b'')",
     "populated": 1,
-    "root": "0x51be6fc1494aed2ca45ce4ec8a2835d14fcff0e51ac866bb1111dbd592a1d778",
+    "root": "0x96d36bf9697df69be8de60dbc21df3919c0e3cd4e8b80baaeea5ec4422f2a09c",
     "ternary_head": "persona",
     "ternary_head_index": 0
   },
   "rung": {
     "value": "referenced",
     "evidence": {
-      "locator": "github.com/AgenticPlace/sAGI@5f9a065f78841d0b34e7f3cd81581ada0e1e47d0",
+      "locator": "github.com/AgenticPlace/sAGI@646c1abe3acfc1116444e33c2e62aba79d390e80",
       "locator_holds": [
         "persona"
       ],
@@ -127,11 +127,11 @@
   },
   "license": "MIT OR Apache-2.0",
   "identity": {
-    "thot": "thot:4c69f92160c317493addf2b8a374d8326fe8f89aeb6edd1b01fdfc9ec40c29c0",
-    "cid": "bafkreicmnh4scygdc5etvxpsxcrxjwbsn7uprgxln3orwap57spmidbjya",
-    "name": "thot-bafkreicmnh4scygdc5etvxpsxcrxjwbsn7uprgxln3orwap57spmidbjya",
-    "contentRoot": "0x0bfd4a7e382d4a77968b4a4700d94782bf8ef8b343361ea26f3b3c38de155127",
-    "canonical_bytes": 3104,
+    "thot": "thot:b3e18734db57a778038bf01e88b3b08c8b5771381ed7a32779020768a4ebc84d",
+    "cid": "bafkreift4gdtjw2xu54ahc7qd2elhmemrnlxcoa626rso6ica5ukj26iju",
+    "name": "thot-bafkreift4gdtjw2xu54ahc7qd2elhmemrnlxcoa626rso6ica5ukj26iju",
+    "contentRoot": "0x130904fd768cc1df9fa9bfc2195d0048cdd18410c76d040ab415270f1f195fab",
+    "canonical_bytes": 3197,
     "construction": "sha256 / cid_v1_raw / keccak256 over canonical_bytes(manifest WITHOUT this identity block)"
   }
 }
